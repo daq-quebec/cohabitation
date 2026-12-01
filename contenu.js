@@ -28,6 +28,14 @@ const CAUSES = ["Nourriture accessible (poubelles, composteurs, nourrissage, jar
 const ACTEURS = ["Le propriétaire du lieu ou de l'équipement","La municipalité","Les citoyens et le voisinage","Un organisme ou un spécialiste (refuge, apiculteur, biologiste)","Les autorités provinciales ou fédérales (espèce protégée ou réglementée)"];
 
 // Mesures générales (en plus des mesures propres à chaque espèce)
+// Description des mesures d'intervention (tableau 1 de la rédaction V8, version tous publics)
+const MESURES_INFO = {
+  A:{ex:"Bacs verrouillables, fermeture des abris et des accès, protection des bâtiments, élagage, information du public.",av:"Agit sur la cause ; aucun contact physique ; souvent peu coûteux ; effet durable.",cons:"Suppose la participation des citoyens et des propriétaires ; résultat parfois lent."},
+  B:{ex:"Effarouchement, répulsifs, fermeture des accès une fois l'être animal sorti (sortie à sens unique), conditionnement aversif.",av:"Aucun contact physique ; rapide à mettre en place ; se combine avec la mesure A.",cons:"Effet souvent temporaire (accoutumance) ; ne s'applique pas pendant la période de reproduction."},
+  C:{ex:"Contrôle de la fertilité, capture et relâche sur place ; déplacement en tout dernier.",av:"Agit sur la population sans mise à mort ; acceptable pour une grande partie du public.",cons:"Coût et expertise ; effet progressif ; stress de la capture ; déplacement risqué et souvent interdit."},
+  D:{ex:"Mise à mort des seuls individus en cause, par la méthode la moins douloureuse.",av:"Effet immédiat sur le nombre d'individus.",cons:"Souffrance et perte d'êtres animaux ; ne règle pas la cause ; souvent à refaire ; contestée par le public."}
+};
+
 const MESURES = {
   A:["Sécuriser les poubelles, bacs et composteurs (couvercles verrouillables, sortis le matin de la collecte)","Ne laisser aucune nourriture dehors (nourriture d'êtres animaux de compagnie, fruits tombés, graines sous les mangeoires)","Protéger les bâtiments et équipements (boucher les ouvertures, grillages, dispositifs de protection)","Aménager le lieu (élagage, clôtures, entretien des terrains vacants)","Informer les citoyens (dépliant, rencontre, panneau) et adapter nos habitudes","Rappeler et faire respecter l'interdiction de nourrir la faune"],
   B:["Répulsifs (odeur, goût), sans danger pour l'être animal","Effarouchement (lumière, bruit, arroseur à détecteur de mouvement)","Fermeture des accès une fois l'être animal sorti (sortie à sens unique ; jamais s'il y a des petits)","Rendre le lieu moins accueillant (présence humaine, lumière, radio près d'un abri)"],
@@ -323,7 +331,7 @@ const ESPECES = [
   attention:"Ne jamais toucher une chauve-souris à mains nues. En cas de contact, de morsure, ou si une chauve-souris était dans une chambre pendant le sommeil, appeler Info-Santé 811. Plusieurs espèces sont menacées au Québec, dont la petite chauve-souris brune.",
   sources:[{t:"Québec.ca · Prévenir les problèmes de santé causés par les chauves-souris",u:"https://www.quebec.ca/sante/conseils-et-prevention/sante-et-environnement/prevenir-les-problemes-de-sante-causes-par-les-chauves-souris"},{t:"Québec.ca · Espèces fauniques menacées ou vulnérables",u:"https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/faune/gestion-faune-habitats-fauniques/especes-fauniques-menacees-vulnerables/liste"}]},
  {nom:"Abeilles", photo:"photos/abeilles.jpg", credit:"Photo : Didier Descouens, CC BY-SA 4.0 (Wikimedia Commons)", groupe:"Petits mammifères et insectes", grille:"DIFFFFFIFF",
-  vie:"Abeilles domestiques et sauvages, bourdons : pollinisatrices.",
+  vie:"Abeilles domestiques et indigènes, bourdons : pollinisatrices.",
   besoins:"Des fleurs et un abri pour la colonie.",
   repro:"Les essaims se forment au printemps et au début de l'été.",
   hiver:"La colonie d'abeilles domestiques passe l'hiver en grappe ; chez les bourdons, seules les reines hibernent.",
@@ -357,20 +365,20 @@ const ESPECES = [
 // sel : cases cochées (causes et acteurs = numéros dans CAUSES et ACTEURS ; mesures = texte exact)
 // bilan : champs du bilan préremplis ; verdict et sources : affichés à l'étape 9
 const DEMOS = {
-  ecureuil:{titre:"Exemple mesure A", chemin:["A"], sous:"Pénétration des écureuils dans les transformateurs électriques",
+  ecureuil:{titre:"Exemple mesure A", chemin:["A"], sous:"Pénétration des écureuils dans les transformateurs électriques (cas réel)",
     esp:"Écureuils gris et roux",
     notes:{
       e1:["L'écureuil ronge par besoin (ses dents poussent en continu), grimpe partout et cherche des abris en hauteur. Il a ses petits au printemps, parfois aussi l'été."],
-      e2:["Nuisance : des coupures électriques. En mai 2016, un écureuil coincé dans des fils a privé près de 3 000 abonnés d'électricité dans Ahuntsic, à Montréal, et mis des feux de circulation en panne [1]. Hydro-Québec identifie la faune (écureuils, oiseaux) parmi les causes de pannes [2]."],
+      e2:["Situation : nuisance. Les écureuils peuvent provoquer des coupures électriques : par exemple, en mai 2016, un écureuil coincé dans des fils a privé près de 3 000 abonnés d'électricité dans Ahuntsic, à Montréal, et mis des feux de circulation en panne [1]. Hydro-Québec identifie la faune (écureuils, oiseaux) parmi les causes de pannes [2]."],
       e3:["La cause est un accès : l'écureuil atteint l'équipement par les poteaux, les fils ou les branches. Qui peut agir : Hydro-Québec, propriétaire de l'équipement."],
       e4:["C'est ce que fait Hydro-Québec, avec une mesure A : son plan de renforcement du réseau prévoit des pare-animaux sur plus de 400 000 transformateurs [3][4], et elle en ajoute sur les lignes où les pannes sont fréquentes [2]. L'élagage des branches qui servent de pont complète la protection, en dehors de la période de reproduction."],
-      e5:["OUI si les coupures liées à la faune cessent : on passe à l'étape 9. Sinon, on remonterait à l'étape 4 pour tester un autre modèle de protection ; la mesure C n'a pas de sens ici."],
+      e5:["OUI si les coupures liées à la faune cessent : étape 9. NON : retour à l'étape 4 pour tester d'autres mesures A et B (autre modèle de protection) ; la mesure C n'a pas de sens ici."],
       e9:["Bilan : nombre de coupures avant et après, coût des pare-animaux comparé au coût des coupures, puis équipement des transformateurs semblables."]},
     choix:{e2:["nuisance"],e5:["ok"]},
     sel:{causes:[1],acteurs:[0],A:["Dispositifs de protection sur les équipements électriques","Élaguer les branches à 2 ou 3 m du toit et des équipements"],B:[],C:[]},
     autre:{A:"Pare-animaux sur plus de 400 000 transformateurs (plan de renforcement du réseau d'Hydro-Québec)"},
     delai:"Un an",
-    bilan:{org:"Hydro-Québec",lieu:"Ahuntsic, Montréal (réseau de distribution)",resp:"Hydro-Québec",resultat:"Réglé",
+    bilan:{avant:"Coupures électriques liées à la faune (ex. près de 3 000 abonnés privés de courant à Ahuntsic en mai 2016)",apres:"À mesurer : nombre de coupures après la pose des pare-animaux",org:"Hydro-Québec",lieu:"Ahuntsic, Montréal (réseau de distribution)",resp:"Hydro-Québec",resultat:"Réglé",
       marche:"Mesure A à grande échelle : pare-animaux sur les transformateurs et élagage des branches qui servent de pont.",
       suite:"Comparer le nombre de coupures avant et après, et le coût des pare-animaux au coût des coupures ; équiper les transformateurs semblables."},
     verdict:"On pourrait croire à un problème connu et laissé sans réponse. En réalité, l'action d'Hydro-Québec entre exactement dans l'arbre : la bonne cause (l'accès), le bon acteur (le propriétaire de l'équipement) et une mesure A appliquée à grande échelle. Protéger l'équipement protège aussi l'écureuil, qui meurt électrocuté s'il touche les fils.",
@@ -380,51 +388,64 @@ const DEMOS = {
       {t:"[3] Hydro-Québec (7 décembre 2022). Rapport du Vérificateur général : Hydro-Québec est déjà à l'œuvre afin d'optimiser l'entretien de son réseau et de réduire les pannes [communiqué].",u:"https://www.newswire.ca/fr/news-releases/rapport-du-verificateur-general-hydro-quebec-est-deja-a-l-oeuvre-afin-d-optimiser-l-entretien-de-son-reseau-et-de-reduire-les-pannes-882185444.html"},
       {t:"[4] Vérificateur général du Québec (décembre 2022). Rapport 2022-2023, chapitre 5 : Maintenance des actifs du réseau de distribution d'électricité, p. 11.",u:"https://www.vgq.qc.ca/Fichiers/Publications/rapport-annuel/189/05_vgq_ch05_dec2022_web.pdf"}]},
 
-  raton:{titre:"Exemple mesures A et B", chemin:["A","B"], sous:"Un raton laveur qui fouille les poubelles d'un quartier de Montréal",
+  raton:{titre:"Exemple mesures A et B", chemin:["A","B"], sous:"Un raton laveur dans les poubelles (cas type)",
     esp:"Raton laveur",
     notes:{
       e1:["Le raton laveur mange de tout, sort la nuit et se sert très bien de ses pattes. Les femelles ont leurs petits au printemps et cherchent alors des abris (cabanons, dessous de galeries)."],
-      e2:["Nuisance : des poubelles renversées, des déchets dans la rue et des jardins fouillés. Si ça dure depuis des années dans le quartier sans que rien ne soit fait, on bascule dans la case violette « Problème connu, sans intervention pour y remédier »."],
-      e3:["La cause est de la nourriture facile d'accès : bacs sans couvercle, sacs posés au sol la veille de la collecte, composteurs ouverts, nourriture d'êtres animaux de compagnie laissée dehors. Qui peut agir : les citoyens (bacs fermés, sortir les ordures le matin) et la municipalité ou l'arrondissement (type de bacs, horaires de collecte, règlement, information du quartier)."],
+      e2:["Situation : nuisance, des poubelles renversées, des déchets dans la rue et des jardins fouillés. Si ça dure depuis des années dans le quartier sans que rien ne soit fait, on bascule dans la case violette « Problème connu, sans intervention pour y remédier »."],
+      e3:["La cause est de la nourriture facile d'accès : bacs sans couvercle, sacs posés au sol la veille de la collecte, composteurs ouverts, gamelles laissées dehors. Qui peut agir : les citoyens (bacs fermés, sortir les ordures le matin) et la municipalité ou l'arrondissement (type de bacs, horaires de collecte, règlement, information du quartier)."],
       e4:["Mesure A : bacs à couvercle verrouillable, sortie des ordures le matin, composteurs fermés et verrouillables, information du quartier. Mesure B si besoin, combinée à A : arroseur à détecteur de mouvement, répulsif."],
-      e5:["On le vérifie par exemple après quelques semaines. OUI : on passe à l'étape 9. Sinon, on remonterait à l'étape 4 pour tester d'autres mesures A et B."],
+      e5:["On le vérifie par exemple après quelques semaines. OUI : on passe à l'étape 9. NON : on remonte à l'étape 4 pour tester d'autres mesures A et B."],
       e9:["Bilan : nombre de plaintes au 311 avant et après, coût des bacs, puis application aux autres secteurs ou si la situation se reproduit."]},
     choix:{e2:["nuisance"],e5:["ok"]},
     sel:{causes:[0],acteurs:[1,2],A:["Bacs à couvercle verrouillable, sortis le matin de la collecte","Informer les citoyens (dépliant, rencontre, panneau) et adapter nos habitudes"],B:["Effarouchement (lumière, bruit, arroseur à détecteur de mouvement)","Répulsifs (odeur, goût), sans danger pour l'être animal"],C:[]},
     autre:{A:"Composteurs fermés et verrouillables"},
     delai:"Quelques semaines",
-    bilan:{org:"Arrondissement (Montréal)",lieu:"Un quartier résidentiel de Montréal",resp:"Arrondissement et citoyens",resultat:"Réglé",
+    bilan:{avant:"Poubelles renversées, déchets dans la rue, plaintes au 311",apres:"À mesurer : plaintes au 311 après quelques semaines",org:"Municipalité ou arrondissement",lieu:"Un quartier résidentiel",resp:"Municipalité ou arrondissement, et citoyens",resultat:"Réglé",
       marche:"Mesures A et B combinées : bacs verrouillables, sortie des ordures le matin, composteurs fermés, information du quartier, arroseur à détecteur.",
       suite:"Comparer le nombre de plaintes au 311 avant et après et le coût des bacs ; appliquer aux autres secteurs."},
-    verdict:"L'arbre fonctionne aussi. Les deux acteurs (citoyens et ville) sont couverts, et le cas se règle sans toucher à l'être animal.",
+    verdict:"L'arbre fonctionne aussi : citoyens et ville sont couverts, et le cas se règle sans toucher à l'être animal. Ce cas type, très fréquent en milieu urbain, n'est pas un cas sourcé.",
     sources:[]},
 
-  cerf:{titre:"Exemple mesures A, B, C et D", chemin:["A","B","C","D"], sous:"Les cerfs de Virginie dans les parcs-nature de l'est de Montréal",
+  cerf:{titre:"Exemple mesures A, B, C et D", chemin:["A","B","C","D"], sous:"Les cerfs de Virginie (cas réel)",
     esp:"Cerf de Virginie",
     notes:{
       e1:["Le cerf de Virginie broute les jeunes arbres et les plantes du sous-bois. En ville, il n'a presque plus de prédateurs, et sa population peut augmenter vite. Les faons naissent à la fin du printemps."],
-      e2:["Nuisance : en 2024, 165 cerfs vivaient dans les parcs-nature de la Pointe-aux-Prairies et du Bois-d'Anjou, pour une capacité d'environ 25. La forêt ne se régénère plus, et 86 collisions routières ont été liées aux cerfs en 2022 et 2023 [5a]."],
+      e2:["Situation : nuisance, en 2024, 165 cerfs vivaient dans les parcs-nature de la Pointe-aux-Prairies et du Bois-d'Anjou, pour une capacité d'environ 25. La forêt ne se régénère plus, et 86 collisions routières ont été liées aux cerfs en 2022 et 2023 [5a]."],
       e3:["La cause est un habitat riche en nourriture, sans prédateurs, entouré de routes, et le nourrissage par des citoyens. Qui peut agir : la Ville (gestion des parcs), le ministère de l'Environnement, de la Faune et des Parcs (gestion de la faune) et les citoyens (ne pas nourrir)."],
-      e4:["Mesure A : interdiction de nourrir les êtres animaux sauvages (amende minimale de 300 $ à Montréal [6], interdiction au Québec depuis mars 2023 [7]), plantation d'arbres sur 3,7 ha, panneaux routiers. Mesure B : exclos, c'est-à-dire des clôtures d'environ 2,5 m sur 0,5 ha qui protègent la repousse de la forêt [5a]."],
+      e4:["Mesure A : interdiction de nourrir les êtres animaux de la faune (amende minimale de 300 $ à Montréal [6], interdiction au Québec depuis mars 2023 [7]), plantation d'arbres sur 3,7 ha, panneaux routiers. Mesure B : exclos, c'est-à-dire des clôtures d'environ 2,5 m sur 0,5 ha qui protègent la repousse de la forêt [5a]."],
       e5:["NON, mesures A et B épuisées : la population a augmenté de 253 % depuis 2021 [5a]. On passe à la mesure C (étape 6)."],
-      e6:["Le déplacement des cerfs a été étudié, puis écarté par le comité scientifique et le ministère en raison des risques de blessure ou de mort. Le contrôle de la fertilité est un objectif évalué par le projet de recherche PARCS en santé, sur cinq ans [5a][5b]."],
-      e7:["NON, aucune intervention n'a eu le résultat escompté : le contrôle de la fertilité n'est pas encore appliqué, et la population continue d'augmenter. On passe à la mesure D (étape 8)."],
+      e6:["Le déplacement des cerfs a été étudié, puis écarté par le comité scientifique et le ministère en raison des risques de blessure ou de mort. Le contrôle de la fertilité est un objectif évalué par le projet de recherche PARCS en santé, sur cinq ans [5a][5b]. Selon le modèle, il aurait fallu le mettre réellement en œuvre, et non seulement l'étudier (voir le comparatif à l'étape 9)."],
+      e7:["NON, aucune intervention n'a eu le résultat escompté : le contrôle de la fertilité n'est pas encore appliqué, et la population continue d'augmenter. On passe à la mesure D (étape 8). Selon le modèle, le délai de l'étape 7 aurait dû couvrir plusieurs années, avec une mesure chaque année."],
       e8:["Sur recommandation d'un comité de biologistes et de vétérinaires (Ville, ministère, universités), environ 112 cerfs ont été abattus par des tireurs professionnels en octobre 2024. Une seconde opération vise environ 190 cerfs sur 211 dénombrés à l'hiver 2026 [5b][8]."],
       e9:["Bilan : aucun contrôle n'a eu lieu en 2025, et la densité est restée élevée [8]. Le bilan doit comparer chaque étape : ce qui a été fait, pendant combien de temps, et avec quel résultat."]},
     choix:{e2:["nuisance"],e5:["epuisees"],e7:["echec"]},
     sel:{causes:[0,2,3],acteurs:[1,4,2],A:["Interdire et faire cesser le nourrissage","Panneaux, réduction de la vitesse et éclairage aux points de collision"],B:[],C:[]},
     autre:{A:"Plantation d'arbres sur 3,7 ha ; amende minimale de 300 $ à Montréal pour nourrissage",B:"Exclos : clôtures d'environ 2,5 m sur 0,5 ha qui protègent la repousse de la forêt",C:"Déplacement étudié puis écarté (risques de blessure ou de mort) ; contrôle de la fertilité évalué par le projet PARCS en santé, pas encore appliqué"},
     delai:"",
-    bilan:{org:"Ville de Montréal",lieu:"Parcs-nature de la Pointe-aux-Prairies et du Bois-d'Anjou",resp:"Ville de Montréal et ministère de l'Environnement, de la Faune et des Parcs",resultat:"Pas réglé",
-      nombre:"165 cerfs en 2024 pour une capacité d'environ 25 ; environ 112 abattus en octobre 2024 ; 211 dénombrés à l'hiver 2026, dont environ 190 visés par une seconde opération",
+    bilan:{avant:"165 cerfs en 2024 pour une capacité d'environ 25 ; forêt qui ne se régénère plus ; 86 collisions en 2022 et 2023",apres:"211 cerfs dénombrés à l'hiver 2026 ; aucun contrôle en 2025",org:"Ville de Montréal",lieu:"Parcs-nature de la Pointe-aux-Prairies et du Bois-d'Anjou",resp:"Ville de Montréal et ministère de l'Environnement, de la Faune et des Parcs",resultat:"Pas réglé",
+      nombre:"Environ 112 cerfs abattus en octobre 2024 ; environ 190 visés par une seconde opération en 2026",
       marche:"Interdiction de nourrir, plantation d'arbres et exclos : utiles pour la forêt, mais insuffisants face à la croissance de la population.",
       pasmarche:"La population a augmenté de 253 % depuis 2021 ; aucun contrôle en 2025 ; le contrôle de la fertilité n'a pas encore été essayé.",
       suite:"Essayer réellement la mesure C (contrôle de la fertilité) avant toute nouvelle mise à mort, et comparer chaque étape : ce qui a été fait, combien de temps, avec quel résultat."},
-    verdict:"L'arbre permet de suivre tout le parcours, de A à D, et de voir à quelle étape chaque option a été écartée et pourquoi. Il fait aussi ressortir un point : le contrôle de la fertilité (mesure C) a été étudié, mais pas encore essayé avant la mise à mort volontaire. Or l'arbre ne mène à la mesure D que si toutes les interventions ont échoué.",
+    verdict:"Application par la Ville : l'arbre permet de retracer chaque décision. Il fait ressortir que le contrôle de la fertilité (mesure C) a été étudié, mais pas essayé avant la mise à mort volontaire, alors que l'arbre ne mène à la mesure D que si aucune intervention n'a eu le résultat escompté.",
+    verdict2:"Application conforme au modèle : le modèle ne remet pas en cause les mesures A et B prises par la Ville. Il impose en revanche d'essayer réellement la mesure C, avec un délai et un suivi, avant d'envisager la mise à mort volontaire.",
+    compare:{titre:"Comparatif : application par la Ville (2020 à 2026) et application conforme au modèle",
+      lignes:[
+        ["ÉTAPE 4 · cadrage","Objectif de densité fixé pour l'abattage (5 à 7,5 cerfs/km²)","Objectif mesurable, délai précisé et coût sur plusieurs années fixés dès les mesures A et B"],
+        ["Mesures A et B","Interdiction de nourrir, plantations, panneaux, exclos","Mêmes mesures, avec un suivi annuel des indicateurs"],
+        ["ÉTAPE 5","Population en hausse de 253 % depuis 2021","NON, mesures A et B épuisées : mesure C"],
+        ["MESURE C","Déplacement écarté ; contrôle de la fertilité étudié, non appliqué","Contrôle de la fertilité mis en œuvre (stérilisation, immunocontraception) [9][10][11]"],
+        ["ÉTAPE 7","Pas d'évaluation de la mesure C : passage direct à la mesure D","Évaluation après un délai de plusieurs années"],
+        ["MESURE D","Environ 112 cerfs abattus en 2024 ; environ 190 visés en 2026","Seulement si aucune intervention n'a eu le résultat escompté, en conformité avec la loi, en limitant le nombre d'individus visés"],
+        ["ÉTAPE 9 · bilan","Aucun contrôle en 2025, densité restée élevée","Suivi chaque année, bilan public des coûts et des résultats, partagé"]]},
     sources:[
       {t:"[5a] Ville de Montréal (30 avril 2024). Des actions nécessaires pour contrer les effets néfastes de la surpopulation de cerfs dans l'Est de Montréal [communiqué].",u:"https://montreal.ca/communiques-de-presse/des-actions-necessaires-pour-contrer-les-effets-nefastes-de-la-surpopulation-de-cerfs-dans-lest-de"},
       {t:"[5b] Ville de Montréal (mis à jour le 9 novembre 2026). Contrôle des populations des cerfs de Virginie.",u:"https://montreal.ca/articles/controle-des-populations-des-cerfs-de-virginie-68175"},
       {t:"[6] Ville de Montréal (mis à jour le 12 août 2024). Nourrir un animal sauvage pourrait vous coûter cher.",u:"https://montreal.ca/articles/nourrir-un-animal-sauvage-pourrait-vous-couter-cher-16211"},
       {t:"[7] Noovo Info (29 mars 2023). Il sera interdit de nourrir les cerfs de Virginie.",u:"https://www.noovo.info/nouvelle/il-sera-interdit-de-nourrir-les-cerfs-de-virginie.html"},
-      {t:"[8] Ouellette-Vézina, H. (2 novembre 2026). Pourquoi des cerfs devront-ils encore être abattus ? La Presse.",u:"https://www.lapresse.ca/actualites/grand-montreal/2026-11-02/est-de-montreal/pourquoi-des-cerfs-devront-ils-encore-etre-abattus.php"}]}
+      {t:"[8] Ouellette-Vézina, H. (2 novembre 2026). Pourquoi des cerfs devront-ils encore être abattus ? La Presse.",u:"https://www.lapresse.ca/actualites/grand-montreal/2026-11-02/est-de-montreal/pourquoi-des-cerfs-devront-ils-encore-etre-abattus.php"},
+      {t:"[9] Communauté Droit animalier Québec (DAQ) (2024). Guide d'intervention auprès des cerfs de Virginie pour les municipalités du Québec.",u:"https://daq.quebec/wp-content/uploads/2024/08/2024-08-28_Guide-des-cerfs_VDb.pdf"},
+      {t:"[10] Boulanger, J. R., Curtis, P. D., Cooch, E. G., DeNicola, A. J. (2012). Sterilization as an alternative deer control technique: a review. Human–Wildlife Interactions, 6(2), 273-282.",u:"https://doi.org/10.26077/z3gm-0570"},
+      {t:"[11] DeNicola, A. J., DeNicola, V. L. (2021). Ovariectomy as a management technique for suburban deer populations. Wildlife Society Bulletin, 45(3), 445-455.",u:"https://doi.org/10.1002/wsb.1218"}]}
 };

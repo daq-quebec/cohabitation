@@ -160,6 +160,21 @@ ol.log li{margin-bottom:6px}
 .ladder div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px;align-items:center;padding:14px 20px;border-radius:14px}
 @media(max-width:500px){.ladder div{grid-template-columns:minmax(0,1fr);gap:2px}}
 .ladder b{font-size:15px}
+.ladder div{align-items:start}
+.ladder .lt{display:flex;flex-direction:column;gap:4px}
+.ladder .ltt{font-weight:600}
+.ladder .ld{font-size:14px;color:var(--mute);line-height:1.45}
+.ladder .ld em{font-style:normal;font-weight:600;color:var(--ink)}
+h4.bt{margin:18px 0 4px;font-size:16px;color:var(--bluet)}
+.mesinfo{margin:10px 0;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px}
+.mesinfo summary{cursor:pointer;font-weight:600;color:var(--bluet)}
+.mesinfo p{margin:8px 0 0}.mesinfo em{font-style:normal;font-weight:600}
+.cmpw{overflow-x:auto;margin:8px 0 18px}
+.cmp{border-collapse:collapse;width:100%;font-size:15px;min-width:560px}
+.cmp th,.cmp td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+.cmp thead th{background:var(--grisp)}
+.cmp tbody th{background:var(--grisp);font-weight:600;width:22%}
+.cmp td:last-child{background:var(--vertbg)}
 .ladder .v{background:var(--vertbg)}.ladder .v b{color:var(--vert)}
 .ladder .o{background:var(--orangebg)}.ladder .o b{color:var(--orange)}
 .ladder .r{background:var(--rougebg)}.ladder .r b{color:var(--rouge)}
@@ -245,7 +260,7 @@ ol.trace{margin:6px 0 0;padding-left:22px}ol.trace li{margin-bottom:8px}ol.trace
   <div class="in">
     <p class="sur">Un outil du DAQ · Droit animalier Québec</p>
     <h1>Cohabiter avec les êtres animaux liminaires</h1>
-    <p class="chap">Que faire quand un être animal sauvage est observé ou signalé ?<br>Un parcours étape par étape pour les municipalités et les citoyens, des mesures les plus simples aux plus lourdes.</p>
+    <p class="chap">Que faire quand un être animal de la faune est observé ou signalé ?<br>Un parcours étape par étape pour les municipalités et les citoyens, des mesures les plus simples aux plus lourdes.</p>
     <span class="draft">Version de travail</span>
   </div>
 </section>
@@ -261,19 +276,19 @@ ol.trace{margin:6px 0 0;padding-left:22px}ol.trace li{margin-bottom:8px}ol.trace
 </div>
 <footer>
   <div class="fcol fid"><img src="logo-daq.png" alt="Logo du DAQ"><p>Droit animalier Québec</p><div class="soc"><a href="https://www.facebook.com/droitanimalierquebec" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6.5c0-.8.2-1.3 1.4-1.3H17V2.2C16.7 2.1 15.7 2 14.6 2 12.2 2 10.6 3.4 10.6 6.1V8H8v3.4h2.6V22H14V11.4h2.6L17 8z"/></svg></a><a href="https://www.linkedin.com/company/droit-animalier-quebec/" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg></a><a href="https://www.instagram.com/daq_quebec" aria-label="Instagram"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" style="fill:currentColor;stroke:none"/></svg></a><a href="mailto:info@daq.quebec" aria-label="Courriel"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7zm16 2.9-8 5-8-5V17h16z"/></svg></a></div></div>
-  <div class="fcol"><h4>L'outil</h4><button data-home>Accueil de l'outil</button><button data-home data-ancre="exemples">Trois exemples réels</button><a href="https://github.com/daq-quebec/cohabitation">Code et notice (GitHub)</a></div>
+  <div class="fcol"><h4>L'outil</h4><button data-home>Accueil de l'outil</button><button data-home data-ancre="exemples">Trois exemples</button><a href="https://github.com/daq-quebec/cohabitation">Code et notice (GitHub)</a></div>
   <div class="fcol"><h4>Le DAQ</h4><a href="https://daq.quebec/a-propos/">À propos</a><a href="https://daq.quebec/etres-animaux/">Secours animal</a><a href="https://daq.quebec/category/capsules/">Capsules</a><a href="https://daq.quebec/infolettres-daq/">Infolettres</a></div>
   <div class="fcol"><h4>Engagement</h4><a href="https://daq.quebec/faire-un-don/">Faire un don</a><a href="https://daq.quebec/devenir-membre/">Devenez membre</a><a href="https://daq.quebec/stages/">Stages</a><a href="https://daq.quebec/nous-joindre/">Nous joindre</a></div>
 </footer>
 <div class="fbas"><span>2026 © Droit animalier Québec - DAQ · Outil en version de travail, contenus en cours de validation · Photos : Wikimedia Commons (auteur et licence sur chaque fiche)</span><a href="https://daq.quebec/politique-confidentialite/">Politique de confidentialité</a></div>
 
 
-<script src="contenu.js?v=2026-11-26a"></script>
+<script src="contenu.js?v=2026-12-01a"></script>
 <script>
 {
 const ETAPES=["","Bien connaître l'espèce","Constat et étude de la situation","Identifier la cause et les intervenants","Mesures A et B","Réglé ?","Mesure C","Réglé ?","Mesure D : échec","Faire le bilan"];
 const neuf=()=>({page:"start",esp:null,sit:null,causes:[],acteurs:[],sel:{A:[],B:[],C:[]},autre:{causes:"",acteurs:"",A:"",B:"",C:""},
-  delai:"",delaiC:"",rq:{e3:"",e4:"",e6:""},bil:{org:"",contact:"",lieu:"",date:"",resp:"",resultat:"",couts:"",nombre:"",marche:"",pasmarche:"",suite:""},
+  delai:"",delaiC:"",rq:{e3:"",e4:"",e6:""},bil:{org:"",contact:"",lieu:"",date:"",resp:"",resultat:"",couts:"",avant:"",apres:"",nombre:"",marche:"",pasmarche:"",suite:""},
   hist:[],log:[],visits:{},demo:null});
 let S=neuf();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -284,7 +299,7 @@ const vis=p=>(S.visits[p]||1)-1;
 const note=p=>{const d=D();if(!d||!d.notes[p])return"";const a=d.notes[p];return `<div class="ex"><b>Dans l'exemple :</b> ${esc(a[Math.min(vis(p),a.length-1)])}</div>`};
 const chem=l=>`<span class="chem">${l.map(m=>`<i class="${m}">${m}</i>`).join("")}</span>`;
 const demobar=()=>{const d=D();if(!d||S.page==="start")return"";const fin=S.page==="e9";
-  return `<div class="demobar"><div class="sp1"><b>${esc(d.titre)}</b> ${chem(d.chemin)}<br><span>${esc(d.sous)}</span><br><span class="lecture">Exemple en lecture seule : les choix sont ceux du cas réel</span></div>${fin?`<button data-propre>Faire mon propre parcours</button>`:`<button data-next>Étape suivante de l'exemple</button>`}<button class="q" data-reset>Quitter l'exemple</button></div>`};
+  return `<div class="demobar"><div class="sp1"><b>${esc(d.titre)}</b> ${chem(d.chemin)}<br><span>${esc(d.sous)}</span><br><span class="lecture">Exemple à titre indicatif, en lecture seule</span></div>${fin?`<button data-propre>Faire mon propre parcours</button>`:`<button data-next>Étape suivante de l'exemple</button>`}<button class="q" data-reset>Quitter l'exemple</button></div>`};
 const srcList=l=>l&&l.length?`<ul class="srcs">${l.map(s=>`<li><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a></li>`).join("")}</ul>`:"";
 const hl=(p,id)=>{const d=D();if(!d||!d.choix[p])return"";const a=d.choix[p];return a[Math.min(vis(p),a.length-1)]===id?" demo":""};
 const tag=(n,t)=>`<div class="tag">ÉTAPE ${n}${t?" · "+t:""}</div>`;
@@ -305,6 +320,8 @@ function delaiBloc(key,label){
   <div class="chips">${DELAIS.map(d=>`<button data-delai="${key}" data-val="${esc(d)}" class="${val===d?"on":""}">${esc(d)}</button>`).join("")}</div>
   <span class="lab" style="font-weight:400">Ou préciser un autre délai</span>${txt(key,DELAIS.includes(val)?"":val,"Ex. jusqu'au départ des petits")}`;
 }
+const infoMes=k=>{const i=MESURES_INFO[k];return `<details class="mesinfo"><summary>MESURE ${k} : avantages et points à considérer</summary><p><em>Avantages :</em> ${esc(i.av)}</p><p><em>À considérer :</em> ${esc(i.cons)}</p></details>`};
+const compareHTML=c=>`<h3>${esc(c.titre)}</h3><div class="cmpw"><table class="cmp"><thead><tr><th></th><th>Application par la Ville</th><th>Application conforme au modèle</th></tr></thead><tbody>${c.lignes.map(l=>`<tr><th>${esc(l[0])}</th><td>${esc(l[1])}</td><td>${esc(l[2])}</td></tr>`).join("")}</tbody></table></div>`;
 function mesureBloc(m,cls,titre,generales){
   const f=fiche();const propres=f?f[m]:[];
   const autres=generales.filter(t=>!propres.includes(t));
@@ -343,7 +360,7 @@ const photoDe=n=>(ESPECES.find(e=>e.nom===n)||{}).photo||"";
 const PAGES={
   start:()=>`<div class="card anim">
     <div class="stitle"><small>Avant de commencer</small><b>Le parcours</b></div>
-    <p>Cet outil aide les municipalités et les citoyens à trouver une réponse adaptée lorsqu'un être animal sauvage est observé ou signalé. On commence toujours par les mesures qui ne touchent pas l'être animal, et on garde une trace de ce qui a été fait.</p>
+    <p>Cet outil aide les municipalités et les citoyens à trouver une réponse adaptée lorsqu'un être animal de la faune est observé ou signalé. On commence toujours par les mesures qui ne touchent pas l'être animal, et on garde une trace de ce qui a été fait.</p>
     <div class="herorow"><p class="mute">9 étapes · environ 10 minutes · un bilan à conserver ou à transmettre au DAQ</p><div class="cta2"><button class="btn sec" data-home data-ancre="exemples">Voir un exemple</button><button class="btn" data-go="e1">Commencer le parcours</button></div></div>
     <div class="trio">
       <div><b>ÉTAPES 1 à 3</b><strong>Comprendre</strong><p>Connaître l'espèce, décrire la situation, trouver la cause et qui peut agir.</p></div>
@@ -352,13 +369,10 @@ const PAGES={
     </div>
     <div class="stitle"><small>De la plus douce à la plus lourde</small><b>Les mesures d'intervention</b></div>
     <div class="ladder">
-      <div class="v"><b>MESURE A</b><span>Adapter le lieu et vos habitudes</span></div>
-      <div class="v"><b>MESURE B</b><span>Éloigner l'être animal sans contact physique</span></div>
-      <div class="o"><b>MESURE C</b><span>Intervenir sans mise à mort volontaire</span></div>
-      <div class="r"><b>MESURE D : ÉCHEC</b><span>Mise à mort volontaire, en dernier recours, en conformité avec la loi</span></div>
+      ${[["A","v","MESURE A","Adapter le lieu et vos habitudes"],["B","v","MESURE B","Éloigner l'être animal sans contact physique"],["C","o","MESURE C","Intervenir sans mise à mort volontaire"],["D","r","MESURE D : ÉCHEC","Mise à mort volontaire, en dernier recours, en conformité avec la loi"]].map(([k,c,b,t])=>`<div class="${c}"><b>${b}</b><span class="lt"><span class="ltt">${t}</span><span class="ld">${esc(MESURES_INFO[k].ex)}</span><span class="ld"><em>Avantages :</em> ${esc(MESURES_INFO[k].av)}</span><span class="ld"><em>À considérer :</em> ${esc(MESURES_INFO[k].cons)}</span></span></div>`).join("")}
     </div>
-    <div class="stitle" id="exemples"><small>Trois cas réels</small><b>Exemples</b></div>
-    <p class="mute">Suivez un cas réel étape par étape, jusqu'à son bilan.</p>
+    <div class="stitle" id="exemples"><small>À titre indicatif</small><b>Exemples</b></div>
+    <p class="mute">Deux cas réels et documentés, et un cas type très fréquent en milieu urbain. Suivez-les étape par étape, jusqu'au bilan.</p>
     <div class="ex3">${Object.entries(DEMOS).map(([k,d])=>`<button data-demo="${k}"><img src="${esc(photoDe(d.esp))}" alt=""><span>${chem(d.chemin)}<strong>${esc(d.titre)}</strong>${esc(d.sous)}</span></button>`).join("")}</div></div>`,
   e1:()=>`<div class="card anim">${tag(1)}<h2>Bien connaître l'espèce</h2>${note("e1")}
     <p>De quelle espèce s'agit-il ? Cliquez sur sa photo : sa fiche s'ouvre juste en dessous. Cliquez à nouveau pour la refermer.</p>
@@ -389,9 +403,10 @@ const PAGES={
     ${nav("e4")}</div>`},
   e4:()=>`<div class="card anim">${tag(4)}<h2>Mesures d'intervention A et B, étape par étape</h2>${note("e4")}
     <p>Choisissez une ou plusieurs mesures : on peut combiner des mesures A et B. Ce sont des exemples, à adapter au lieu.</p>
-    <div class="alerte o">Jamais pendant la période de reproduction (nids, terriers, petits).${fiche()?`<br><b>${esc(fiche().nom)} :</b> ${esc(fiche().repro)}`:""}</div>
+    <div class="alerte o">Les mesures A et B ne s'appliquent pas pendant la période de reproduction (nids, terriers, petits, etc.).${fiche()?`<br><b>${esc(fiche().nom)} :</b> ${esc(fiche().repro)}`:""}</div>
     ${mesureBloc("A","v","Adapter le lieu et vos habitudes",MESURES.A)}
     ${mesureBloc("B","v","Éloigner l'être animal sans contact physique",MESURES.B)}
+    ${infoMes("A")}${infoMes("B")}
     ${delaiBloc("delai","Délai précisé pour juger du résultat")}
     <span class="lab">Remarques</span>${area("rq.e4",S.rq.e4,"Qui fait quoi, quand, à quel coût")}
     ${nav("e5","Mesures en place : continuer")}</div>`,
@@ -404,6 +419,7 @@ const PAGES={
   e6:()=>`<div class="card anim">${tag(6,"MESURE C")}<h2>Intervenir sans mise à mort volontaire</h2>${note("e6")}
     <p class="mute">Par des personnes qualifiées, en conformité avec la loi. Les mesures A et B déjà en place sont maintenues.</p>
     ${mesureBloc("C","o","Intervenir sans mise à mort volontaire",MESURES.C)}
+    ${infoMes("C")}
     ${delaiBloc("delaiC","Délai précisé pour juger du résultat")}
     <span class="lab">Remarques</span>${area("rq.e6",S.rq.e6,"Qui intervient, autorisations, coût")}
     ${nav("e7","Mesure en place : continuer")}</div>`,
@@ -413,29 +429,38 @@ const PAGES={
       ${opt("e7","echec","r","NON, aucune intervention n'a eu le résultat escompté","Passer à l'étape 8")}
     </div>${nav(null)}</div>`,
   e8:()=>`<div class="card anim">${tag(8,"MESURE D : ÉCHEC")}<h2>Mise à mort volontaire</h2>${note("e8")}
-    <div class="mesure r"><h3>MESURE D : ÉCHEC – Mise à mort volontaire</h3><p style="margin:0">En dernier recours, en conformité avec la loi. Toutes les mesures A, B et C doivent avoir été essayées et documentées. C'est un échec de la cohabitation : le bilan doit expliquer pourquoi.</p></div>
+    <div class="mesure r"><h3>MESURE D : ÉCHEC – Mise à mort volontaire</h3><p style="margin:0">En dernier recours, en conformité avec la loi, seulement pour les individus en cause et par la méthode la moins douloureuse. Toutes les mesures A, B et C doivent avoir été essayées et documentées. C'est un échec de la cohabitation : le bilan doit expliquer pourquoi.</p></div>
+    ${infoMes("D")}
     ${nav("e9","Faire le bilan")}</div>`,
   e9:()=>{const b=S.bil;return `<div class="card anim">
     <div class="print-only pcover"><img src="logo-daq.png" alt=""><div><b>Droit animalier Québec (DAQ)</b>Bilan d'intervention · Cohabiter avec les êtres animaux liminaires<br>Bilan établi le ${esc(auj())}</div></div>
     ${tag(9)}<h2 class="noprint">Faire le bilan</h2>${note("e9")}
     <p class="noprint">Ce qui a été fait et ce que ça a donné, chiffré et documenté, à réutiliser si la situation se reproduit. Complétez les champs ci-dessous : le récapitulatif se met à jour.</p>
-    ${D()?`<div class="verdict"><h3>Ce que montre cet exemple</h3><p style="margin:0">${esc(D().verdict)}</p></div>`:""}
+    ${D()?`<div class="verdict"><h3>Conclusion</h3><p style="margin:0">${esc(D().verdict)}</p>${D().verdict2?`<p style="margin:10px 0 0">${esc(D().verdict2)}</p>`:""}</div>${D().compare?compareHTML(D().compare):""}`:""}
     <dl class="bilan" id="bilan-dl">${dlHTML()}</dl>
     <h3>Parcours détaillé : ce qui a été choisi à chaque étape</h3><ol class="trace" id="trace">${traceHTML()}</ol>
     ${D()&&D().sources.length?`<h3>Sources de l'exemple</h3>${srcList(D().sources)}`:""}
     <div class="noprint">
-    <h3>Compléter le bilan</h3>
+    <h3>Compléter le bilan, en quatre temps</h3>
+    <h4 class="bt">a. Mesurer, avant d'agir puis après</h4>
+    <div class="duo">
+      <div><span class="lab">Situation avant d'agir</span>${area("bil.avant",b.avant,"Plaintes au 311, dégâts, collisions, coûts…")}</div>
+      <div><span class="lab">Situation après</span>${area("bil.apres",b.apres,"Les mêmes indicateurs, après le délai")}</div>
+      <div><span class="lab">Êtres animaux concernés</span>${txt("bil.nombre",b.nombre,"Nombre observés, blessés, tués ou déplacés")}</div></div>
+    <h4 class="bt">b. Évaluer</h4>
+    <div class="duo">
+      <div><span class="lab">Résultat</span><select data-t="bil.resultat">${["","Réglé","Réglé en partie","Pas réglé"].map(o=>`<option ${b.resultat===o?"selected":""}>${o}</option>`).join("")}</select></div>
+      <div><span class="lab">Coûts (matériel, temps, intervenants)</span>${txt("bil.couts",b.couts,"Ex. 450 $ et 6 h")}</div></div>
+    <span class="lab">Ce qui a marché</span>${area("bil.marche",b.marche)}
+    <span class="lab">Ce qui n'a pas marché</span>${area("bil.pasmarche",b.pasmarche)}
+    <h4 class="bt">c. Rendre compte</h4>
     <div class="duo">
       <div><span class="lab">Municipalité ou organisme</span>${txt("bil.org",b.org,"Ex. Ville de Sherbrooke")}</div>
       <div><span class="lab">Personne à joindre</span>${txt("bil.contact",b.contact,"Nom, courriel ou téléphone")}</div>
       <div><span class="lab">Lieu</span>${txt("bil.lieu",b.lieu,"Rue, quartier, parc")}</div>
       <div><span class="lab">Date de début</span><input type="date" data-t="bil.date" value="${esc(b.date)}"></div>
-      <div><span class="lab">Responsable du suivi</span>${txt("bil.resp",b.resp,"Personne ou service")}</div>
-      <div><span class="lab">Résultat</span><select data-t="bil.resultat">${["","Réglé","Réglé en partie","Pas réglé"].map(o=>`<option ${b.resultat===o?"selected":""}>${o}</option>`).join("")}</select></div>
-      <div><span class="lab">Coûts (matériel, temps, intervenants)</span>${txt("bil.couts",b.couts,"Ex. 450 $ et 6 h")}</div>
-      <div><span class="lab">Êtres animaux concernés</span>${txt("bil.nombre",b.nombre,"Nombre observés, blessés, déplacés")}</div></div>
-    <span class="lab">Ce qui a marché</span>${area("bil.marche",b.marche)}
-    <span class="lab">Ce qui n'a pas marché</span>${area("bil.pasmarche",b.pasmarche)}
+      <div><span class="lab">Responsable du suivi</span>${txt("bil.resp",b.resp,"Personne ou service")}</div></div>
+    <h4 class="bt">d. Partager</h4>
     <span class="lab">À refaire ou à éviter si la situation se reproduit</span>${area("bil.suite",b.suite)}
     <div class="envoi"><h3>Conserver et transmettre le bilan</h3>
       <p>Imprimez le bilan ou enregistrez-le en PDF (choisir « Enregistrer au format PDF » comme imprimante). Vous pouvez aussi l'envoyer au DAQ : votre logiciel de courriel s'ouvre avec le bilan déjà rédigé, et vous pouvez y joindre le PDF.</p>
@@ -461,7 +486,7 @@ function bilanItems(){
   if(S.delaiC) it.push(["Délai pour la mesure C",S.delaiC]);
   if(S.rq.e6) it.push(["Remarques (mesure C)",S.rq.e6]);
   if(S.log.some(l=>l.p==="e8")) it.push(["MESURE D : ÉCHEC","Mise à mort volontaire"]);
-  [["Responsable du suivi",b.resp],["Résultat",b.resultat],["Coûts",b.couts],["Êtres animaux concernés",b.nombre],["Ce qui a marché",b.marche],["Ce qui n'a pas marché",b.pasmarche],["À refaire ou à éviter",b.suite]].forEach(([k,v])=>{if(v) it.push([k,v])});
+  [["Responsable du suivi",b.resp],["Situation avant d'agir",b.avant],["Situation après",b.apres],["Êtres animaux concernés",b.nombre],["Résultat",b.resultat],["Coûts",b.couts],["Ce qui a marché",b.marche],["Ce qui n'a pas marché",b.pasmarche],["À refaire ou à éviter",b.suite]].forEach(([k,v])=>{if(v) it.push([k,v])});
   return it;
 }
 const dlHTML=()=>bilanItems().map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");

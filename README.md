@@ -14,7 +14,7 @@ Outil conçu et maintenu bénévolement par Charles Chaynes pour le DAQ. Pour to
 - `index.html` : la page et son fonctionnement (ne pas modifier sans connaissances en HTML/JavaScript).
 - `contenu.js` : **tous les textes** (situations, causes, mesures, délais, 22 fiches espèces, exemples). C'est le seul fichier à modifier pour changer un texte.
 - `logo-daq.png` : logo du DAQ.
-- Les exemples d'application (3 cas réels) sont aussi dans `contenu.js` (bloc `DEMOS`) : textes par étape, choix, bilan prérempli, conclusion et sources.
+- Les exemples d’application (deux cas réels et un cas type, à titre indicatif) sont aussi dans `contenu.js` (bloc `DEMOS`) : textes par étape, choix, bilan prérempli, conclusion et sources.
 - `photos/` : une photo par espèce (Wikimedia Commons ; auteur et licence indiqués dans `contenu.js` et sur chaque fiche).
 
 ## Modifier un texte
