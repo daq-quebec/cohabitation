@@ -3,25 +3,33 @@
 Outil en ligne du **DAQ (Droit animalier Québec)**, pour les municipalités et les citoyens.
 Il suit l'arbre de décision de la méthode, étape par étape (ÉTAPE 1 à 9, MESURES A, B, C et D, ÉCHEC).
 
-**Site : https://daq-quebec.github.io/cohabitation/**
+**Site : https://daq-quebec.github.io/cohabitation/** (français) · **English: https://daq-quebec.github.io/cohabitation/?lang=en**
 
-**Statut : version de travail (novembre 2026).** Les contenus sont en cours de validation par le DAQ et évolueront au fil des réunions.
+**Statut : version de travail (décembre 2026).** Les contenus sont en cours de validation par le DAQ et évolueront au fil des réunions.
 
 ## Responsable
 Outil conçu et maintenu bénévolement par Charles Chaynes pour le DAQ. Pour toute modification, le contacter ou modifier `contenu.js` comme expliqué ci-dessous.
 
 ## Fichiers
 - `index.html` : la page et son fonctionnement (ne pas modifier sans connaissances en HTML/JavaScript).
-- `contenu.js` : **tous les textes** (situations, causes, mesures, délais, 22 fiches espèces, exemples). C'est le seul fichier à modifier pour changer un texte.
+- `contenu.js` : **tous les textes en français** (situations, causes, mesures, délais, 22 fiches espèces, exemples). C'est le seul fichier à modifier pour changer un texte.
+- `contenu.en.js` : **les mêmes textes en anglais**, même structure et même ordre. Quand un texte change dans `contenu.js`, le changer aussi ici.
 - `logo-daq.png` : logo du DAQ.
+- `apercu.jpg` : image d'aperçu affichée quand on partage le lien (réseaux sociaux, messageries).
 - Les exemples d’application (deux cas réels et un cas type, à titre indicatif) sont aussi dans `contenu.js` (bloc `DEMOS`) : textes par étape, choix, bilan prérempli, conclusion et sources.
 - `photos/` : une photo par espèce (Wikimedia Commons ; auteur et licence indiqués dans `contenu.js` et sur chaque fiche).
+
+## Deux langues, une seule adresse
+- Le bouton « English » / « Français » en haut de page change la langue ; le choix est retenu pour la visite suivante.
+- `?lang=en` à la fin de l'adresse ouvre directement la version anglaise (lien à partager aux médias anglophones) ; `?lang=fr` la version française. Sans rien, le site s'ouvre en français.
+- Les textes de l'interface (boutons, titres) sont dans `index.html`, sous la forme `T("texte français","English text")`.
+- En anglais : « animal being(s) » pour « être(s) animal(aux) », « wildlife » pour « de la faune ». Les sources gardent leur langue d'origine.
 
 ## Modifier un texte
 1. Ouvrir `contenu.js` sur GitHub, cliquer sur le crayon (« Edit this file »).
 2. Changer le texte **entre les guillemets**, sans retirer les guillemets ni les virgules.
 3. Cliquer sur « Commit changes ». Le site se met à jour en une à deux minutes.
-4. Si l'ancien texte s'affiche encore, changer la date à la fin de `contenu.js?v=…` dans `index.html` (cela force les navigateurs à recharger les textes).
+4. Si l'ancien texte s'affiche encore, changer la date `?v=…` dans `index.html` (ligne qui charge `contenu`) (cela force les navigateurs à recharger les textes).
 
 Règles de rédaction : écrire « être animal » / « êtres animaux », jamais « animal » seul ; « étape par étape » ; couleurs : vert = mesures A et B, orange = mesure C, rouge = mesure D (échec), violet = problème connu, mais rien n'est fait.
 
