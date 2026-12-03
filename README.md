@@ -5,7 +5,7 @@ Il suit l'arbre de décision de la méthode, étape par étape (ÉTAPE 1 à 9, M
 
 **Site : https://daq-quebec.github.io/cohabitation/** (français) · **English: https://daq-quebec.github.io/cohabitation/?lang=en**
 
-**Statut : version de travail (décembre 2026).** Les contenus sont en cours de validation par le DAQ et évolueront au fil des réunions.
+**Statut : version du 3 décembre 2026.** Les contenus évolueront au fil des réunions du DAQ.
 
 ## Responsable
 Outil conçu et maintenu bénévolement par Charles Chaynes pour le DAQ. Pour toute modification, le contacter ou modifier `contenu.js` comme expliqué ci-dessous.

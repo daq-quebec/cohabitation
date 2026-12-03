@@ -215,7 +215,7 @@ h4.bt{margin:18px 0 4px;font-size:16px;color:var(--bluet)}
 .ex3 button{display:flex;flex-direction:column;text-align:left;font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;padding:0}
 .ex3 button:hover{border-color:var(--blue)}
 .ex3 img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
-.ex3 span{padding:10px 14px 14px}.ex3 strong{display:block;font-size:17px}
+.ex3 span{padding:10px 14px 14px}.ex3 strong{display:block;font-size:17px;line-height:1.35}.ex3 .exm{display:block;margin-top:4px;font-size:13.5px;color:var(--mute)}
 footer{background:#fff;border-top:1px solid #eceff2;padding:46px var(--padx) 38px;display:grid;grid-template-columns:1.2fr repeat(3,1fr);gap:28px}
 @media(max-width:900px){footer{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){footer{grid-template-columns:minmax(0,1fr)}}
@@ -289,7 +289,6 @@ ol.trace{margin:6px 0 0;padding-left:22px}ol.trace li{margin-bottom:8px}ol.trace
     <h1 data-en="Living alongside liminal animal beings">Cohabiter avec les êtres animaux liminaires</h1>
     <p class="def" data-en="Liminal animal beings are the wildlife species that live among us, in and around our cities: raccoons, squirrels, deer, Canada geese, coyotes…">Les êtres animaux liminaires sont les espèces de la faune qui vivent parmi nous, en ville et autour : ratons laveurs, écureuils, cerfs, bernaches, coyotes…</p>
     <p class="chap" data-en="&lt;strong&gt;What should be done when a wildlife animal being is seen or reported?&lt;/strong&gt;&lt;br&gt;&lt;span class=&quot;long&quot;&gt;A step-by-step path for municipalities and citizens, from the simplest measures to the heaviest.&lt;/span&gt;"><strong>Que faire quand un être animal de la faune est observé ou signalé ?</strong><br><span class="long">Un parcours étape par étape pour les municipalités et les citoyens, des mesures les plus simples aux plus lourdes.</span></p>
-    <span class="draft" data-en="Working version">Version de travail</span>
   </div>
 </section>
 
@@ -298,8 +297,7 @@ ol.trace{margin:6px 0 0;padding-left:22px}ol.trace li{margin-bottom:8px}ol.trace
 <div class="wrap">
   <main id="main" aria-live="polite"></main>
   <aside>
-    <div class="card"><h3 data-en="Your path">Votre parcours</h3><div id="log"></div>
-    <p class="mute" style="margin:14px 0 0" data-en="Working version: the content is being reviewed by the DAQ and will change.">Version de travail : les contenus sont en cours de validation par le DAQ et évolueront.</p></div>
+    <div class="card"><h3 data-en="Your path">Votre parcours</h3><div id="log"></div></div>
   </aside>
 </div>
 <footer>
@@ -308,10 +306,10 @@ ol.trace{margin:6px 0 0;padding-left:22px}ol.trace li{margin-bottom:8px}ol.trace
   <div class="fcol"><h4 data-en="The DAQ">Le DAQ</h4><a href="https://daq.quebec/a-propos/" data-en="About">À propos</a><a href="https://daq.quebec/etres-animaux/" data-en="Animal rescue">Secours animal</a><a href="https://daq.quebec/category/capsules/" data-en="Capsules">Capsules</a><a href="https://daq.quebec/infolettres-daq/" data-en="Newsletters">Infolettres</a></div>
   <div class="fcol"><h4 data-en="Get involved">Engagement</h4><a href="https://daq.quebec/faire-un-don/" data-en="Donate">Faire un don</a><a href="https://daq.quebec/devenir-membre/" data-en="Become a member">Devenez membre</a><a href="https://daq.quebec/stages/" data-en="Internships">Stages</a><a href="https://daq.quebec/nous-joindre/" data-en="Contact us">Nous joindre</a></div>
 </footer>
-<div class="fbas"><span data-en="2026 © Droit animalier Québec - DAQ · Working version of the tool, content under review · Photos: Wikimedia Commons (author and licence on each species sheet)">2026 © Droit animalier Québec - DAQ · Outil en version de travail, contenus en cours de validation · Photos : Wikimedia Commons (auteur et licence sur chaque fiche)</span><a href="https://daq.quebec/politique-confidentialite/" data-en="Privacy policy (in French)">Politique de confidentialité</a></div>
+<div class="fbas"><span data-en="2026 © Droit animalier Québec - DAQ · The tool does not record any data: the report is sent to the DAQ only if you choose to send it · Photos: Wikimedia Commons (author and licence on each species sheet)">2026 © Droit animalier Québec - DAQ · Aucune donnée n'est enregistrée par l'outil : le bilan n'est envoyé au DAQ que si vous le choisissez · Photos : Wikimedia Commons (auteur et licence sur chaque fiche)</span><a href="https://daq.quebec/politique-confidentialite/" data-en="Privacy policy (in French)">Politique de confidentialité</a></div>
 
 
-<script>document.write('<script src="contenu'+(window.LANG==="en"?".en":"")+'.js?v=2026-12-03a"><\/script>')</script>
+<script>document.write('<script src="contenu'+(window.LANG==="en"?".en":"")+'.js?v=2026-12-03b"><\/script>')</script>
 <script>
 {
 const EN=window.LANG==="en";const T=(fr,en)=>EN?en:fr;
@@ -328,7 +326,7 @@ const vis=p=>(S.visits[p]||1)-1;
 const note=p=>{const d=D();if(!d||!d.notes[p])return"";const a=d.notes[p];return `<div class="ex"><b>${T("Dans l'exemple :","In the example:")}</b> ${esc(a[Math.min(vis(p),a.length-1)])}</div>`};
 const chem=l=>`<span class="chem">${l.map(m=>`<i class="${m}">${m}</i>`).join("")}</span>`;
 const demobar=()=>{const d=D();if(!d||S.page==="start")return"";const fin=S.page==="e9";
-  return `<div class="demobar"><div class="sp1"><b>${esc(d.titre)}</b> ${chem(d.chemin)}<br><span>${esc(d.sous)}</span><br><span class="lecture">${T("Exemple à titre indicatif, en lecture seule","Illustrative example, read-only")}</span></div>${fin?`<button data-propre>${T("Faire mon propre parcours","Start my own path")}</button>`:`<button data-next>${T("Étape suivante de l'exemple","Next step of the example")}</button>`}<button class="q" data-reset>${T("Quitter l'exemple","Leave the example")}</button></div>`};
+  return `<div class="demobar"><div class="sp1"><b>${esc(d.sous)}</b> ${chem(d.chemin)}<br><span>${esc(d.titre)}</span><br><span class="lecture">${T("Exemple à titre indicatif, en lecture seule","Illustrative example, read-only")}</span></div>${fin?`<button data-propre>${T("Faire mon propre parcours","Start my own path")}</button>`:`<button data-next>${T("Étape suivante de l'exemple","Next step of the example")}</button>`}<button class="q" data-reset>${T("Quitter l'exemple","Leave the example")}</button></div>`};
 const srcList=l=>l&&l.length?`<ul class="srcs">${l.map(s=>`<li><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a></li>`).join("")}</ul>`:"";
 const hl=(p,id)=>{const d=D();if(!d||!d.choix[p])return"";const a=d.choix[p];return a[Math.min(vis(p),a.length-1)]===id?" demo":""};
 const tag=(n,t)=>`<div class="tag">${T("ÉTAPE","STEP")} ${n}${t?" · "+t:""}</div>`;
@@ -373,9 +371,9 @@ function ficheHTML(f,panneau){
     <div><h4>${T("L'hiver","Winter")}</h4><p>${esc(f.hiver)}</p></div>
   </div>
   <h4>${T("Causes fréquentes de conflit","Common causes of conflict")}</h4><p>${esc(f.causes)}</p>
-  <h4>${T("Nuisances relevées (grille DAQ, 2026)","Nuisances identified (DAQ grid, 2026)")}</h4>
+  <h4>${T("Principales nuisances (grille du DAQ, 2026)","Main nuisances (DAQ grid, 2026)")}</h4>
   ${direct.length?`<div class="pills">${direct.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:`<p>${T("Aucune nuisance directe relevée.","No direct nuisance identified.")}</p>`}
-  <p class="mute" style="margin:0">${esc(f.profil)} ${T("Les autres types de nuisances sont faibles, sans source ou inexistants.","The other types of nuisance are minor, unsourced or non-existent.")}</p>
+  <p class="mute" style="margin:0">${esc(f.profil)} ${T("Les autres nuisances sont faibles ou peu documentées.","Other nuisances are minor or poorly documented.")}</p>
   <div class="alerte o"><b>${T("Attention :","Important:")}</b> ${esc(f.attention)}</div>
   <h4>Sources</h4>${srcList(f.sources)}
   ${panneau?`<div class="suite"><button class="btn${D()?" demo":""}" data-go="e2">${T("Continuer avec :","Continue with:")} ${esc(f.nom)}</button><span class="mute">${T("Pas la bonne espèce ? Choisissez une autre photo.","Not the right species? Choose another photo.")}</span></div>`:""}</div></div>`;
@@ -403,12 +401,12 @@ const PAGES={
     <p class="mute pourquoi"><strong>${T("Pourquoi parler d'« échec » ?","Why call it a “failure”?")}</strong> ${T("La mise à mort ne règle pas la cause du problème et doit souvent être refaite. Y arriver veut dire que les autres mesures n'ont pas permis de cohabiter.","Killing does not address the cause of the problem and often has to be repeated. Reaching it means the other measures did not make it possible to live alongside the animal beings.")}</p>
     <div class="stitle" id="exemples"><small>${T("À titre indicatif","For illustration")}</small><b>${T("Exemples","Examples")}</b></div>
     <p class="mute">${T("Deux cas réels et documentés, et un cas type très fréquent en milieu urbain. Suivez-les étape par étape, jusqu'au bilan.","Two real, documented cases and one typical case that is very common in cities. Follow them step by step, all the way to the report.")}</p>
-    <div class="ex3">${Object.entries(DEMOS).map(([k,d])=>`<button data-demo="${k}"><img src="${esc(photoDe(d.esp))}" alt=""><span>${chem(d.chemin)}<strong>${esc(d.titre)}</strong>${esc(d.sous)}</span></button>`).join("")}</div>
+    <div class="ex3">${Object.entries(DEMOS).map(([k,d])=>`<button data-demo="${k}"><img src="${esc(photoDe(d.esp))}" alt=""><span>${chem(d.chemin)}<strong>${esc(d.sous)}</strong><small class="exm">${esc(d.titre)}</small></span></button>`).join("")}</div>
     <div class="stitle" id="apropos"><small>${T("Qui est derrière cet outil ?","Who is behind this tool?")}</small><b>${T("À propos de l'outil","About the tool")}</b></div>
     <div class="apropos">
       ${EN?`<p>This tool was designed by <strong>the DAQ (Communauté Droit animalier Québec)</strong>, a charity dedicated to advancing animal ethics and animal law in Quebec.</p>`:`<p>Cet outil est conçu par <strong>le DAQ (Communauté Droit animalier Québec)</strong>, organisme de bienfaisance voué à l'avancement de l'éthique et du droit animalier au Québec.</p>`}
       ${EN?`<p>The approach is partly based on the checklist in the <a href="https://daq.quebec/wp-content/uploads/2024/08/2024-08-28_Guide-des-cerfs_VDb.pdf" target="_blank" rel="noopener"><em>Guide d'intervention auprès des cerfs de Virginie</em></a> (guide on white-tailed deer, in French) published by the DAQ in 2024, extended to all liminal animal beings. The species sheets and the examples cite their sources, which are mostly in French.</p>`:`<p>La démarche s'inspire en partie de l'aide-mémoire du <a href="https://daq.quebec/wp-content/uploads/2024/08/2024-08-28_Guide-des-cerfs_VDb.pdf" target="_blank" rel="noopener"><em>Guide d'intervention auprès des cerfs de Virginie</em></a> publié par le DAQ en 2024, élargi à l'ensemble des êtres animaux liminaires. Les fiches espèces et les exemples citent leurs sources.</p>`}
-      <p class="mute">${T("Version de travail du 3 décembre 2026 · Pour toute question, y compris des médias :","Working version of December 3, 2026 · For any questions, including from the media:")} <a href="mailto:info@daq.quebec">info@daq.quebec</a></p>
+      <p class="mute">${T("Version du 3 décembre 2026 · Pour toute question, y compris des médias :","Version of December 3, 2026 · For any questions, including from the media:")} <a href="mailto:info@daq.quebec">info@daq.quebec</a></p>
     </div></div>`,
   e1:()=>`<div class="card anim">${tag(1)}<h2>${T("Bien connaître l'espèce","Get to know the species")}</h2>${note("e1")}
     <p>${T("De quelle espèce s'agit-il ? Cliquez sur sa photo : sa fiche s'ouvre juste en dessous. Cliquez à nouveau pour la refermer.","Which species is it? Click its photo: its sheet opens just below. Click again to close it.")}</p>
@@ -503,7 +501,7 @@ const PAGES={
       <div class="row" style="margin-top:8px"><button class="btn" data-print>${T("Imprimer ou enregistrer en PDF","Print or save as PDF")}</button><button class="btn" data-mail>${T("Envoyer le bilan au DAQ","Send the report to the DAQ")}</button><button class="btn sec" id="copier">${T("Copier le bilan","Copy the report")}</button></div>
       <p class="mute" id="copie" style="margin:10px 0 0">${T("Adresse du DAQ :","DAQ email address:")} ${esc(DAQ.courriel)}</p></div>
     </div>
-    <div class="print-only pfoot">${T("Bilan produit avec l'outil en ligne « Cohabiter avec les êtres animaux liminaires » du DAQ, Droit animalier Québec (version de travail)","Report produced with the DAQ online tool “Living alongside liminal animal beings”, Droit animalier Québec (working version)")} · ${esc(DAQ.site.replace("https://",""))} · ${esc(DAQ.courriel)}</div>
+    <div class="print-only pfoot">${T("Bilan produit avec l'outil en ligne « Cohabiter avec les êtres animaux liminaires » du DAQ, Droit animalier Québec","Report produced with the DAQ online tool “Living alongside liminal animal beings”, Droit animalier Québec")} · ${esc(DAQ.site.replace("https://",""))} · ${esc(DAQ.courriel)}</div>
     <div class="row"><button class="btn sec" data-go="e2">${T("Si le problème revient : ÉTAPE 2","If the problem comes back: STEP 2")}</button><button class="btn sec" data-reset>${T("Nouveau parcours","New path")}</button></div></div>`}
 };
 
@@ -555,11 +553,12 @@ function go(id){
 function back(){if(!S.hist.length)return;const l=S.log.pop();if(l)S.visits[l.p]--;if(S.log.length){delete S.log[S.log.length-1].d;delete S.log[S.log.length-1].info}S.page=S.hist.pop();render()}
 function renderLog(){
   const lg=document.getElementById("log");
-  lg.innerHTML=(D()?`<p class="mute" style="margin:0 0 8px"><b>${esc(D().titre)}</b> ${chem(D().chemin)}<br>${T("Boutons en pointillés : le choix fait dans l'exemple.","Dotted buttons: the choice made in the example.")}</p>`:"")+
+  lg.innerHTML=(D()?`<p class="mute" style="margin:0 0 8px"><b>${esc(D().sous)}</b> ${chem(D().chemin)}<br>${T("Boutons en pointillés : le choix fait dans l'exemple.","Dotted buttons: the choice made in the example.")}</p>`:"")+
     (S.log.length?`<ol class="log">${S.log.map(l=>`<li>${esc(l.t)}${l.p==="e1"&&S.esp?" · "+esc(S.esp):""}${l.d?` <span class="mute">→ ${esc(l.d)}</span>`:""}</li>`).join("")}</ol>`:`<p class="mute" style="margin:0">${T("Le parcours s'affichera ici.","Your path will appear here.")}</p>`);
 }
 function render(){
   const n=num(S.page);
+  {const r=document.getElementById("rail"),pr=document.getElementById("prog").parentNode;r.style.display=pr.style.display=S.page==="start"?"none":""}
   document.getElementById("rail").innerHTML=ETAPES.slice(1).map((t,i)=>`<div class="dot ${i+1<n?"fait":""} ${i+1===n?"ici":""}"><b>${i+1}</b>${i+1===n?esc(t):""}</div>`).join("");
   document.getElementById("main").innerHTML=PAGES[S.page]().replace('<div class="card anim">','<div class="card anim">'+demobar());
   document.getElementById("prog").style.width=(n/9*100)+"%";
