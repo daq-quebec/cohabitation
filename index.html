@@ -390,7 +390,7 @@ function ficheHTML(f,panneau){
     <div><h4>${T("L'hiver","Winter")}</h4><p>${esc(f.hiver)}</p></div>
   </div>
   <h4>${T("Causes fréquentes de conflit","Common causes of conflict")}</h4><p>${esc(f.causes)}</p>
-  <h4>${T("Principales nuisances (grille du DAQ, 2026)","Main nuisances (DAQ grid, 2026)")}</h4>
+  <h4>${T("Principales nuisances (évaluation du DAQ, 2026)","Main nuisances (DAQ assessment, 2026)")}</h4>
   ${direct.length?`<div class="pills">${direct.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:`<p>${T("Aucune nuisance directe relevée.","No direct nuisance identified.")}</p>`}
   <p class="mute" style="margin:0">${esc(f.profil)} ${T("Les autres nuisances sont faibles ou peu documentées.","Other nuisances are minor or poorly documented.")}</p>
   <div class="alerte o"><b>${T("Attention :","Important:")}</b> ${esc(f.attention)}</div>
