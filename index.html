@@ -73,16 +73,13 @@ a{color:var(--bluet)}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(0,45,82,.94) 0%,rgba(0,72,130,.86) 34%,rgba(0,113,193,.5) 62%,rgba(0,113,193,.22) 100%)}
 @media(max-width:800px){.hero::after{background:linear-gradient(180deg,rgba(0,45,82,.9),rgba(0,72,130,.82))}}
 .hero .in{display:flex;align-items:center;justify-content:space-between;gap:20px 36px;flex-wrap:wrap}.hero .txt{flex:1 1 560px;min-width:0}
-.docs{display:flex;gap:16px;flex:none;padding:14px 16px 12px;border-radius:16px;background:rgba(0,38,70,.62);backdrop-filter:blur(2px)}
-.doc{display:flex;flex-direction:column;align-items:center;gap:6px;width:158px;color:#fff;text-decoration:none;text-align:center;font:600 13px/1.25 Poppins,sans-serif}
-.doc img{width:112px;height:auto;display:block;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.35);background:#fff;transition:transform .2s,box-shadow .2s}
-.doc .dimg:hover img,.doc .dimg:focus-visible img{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.45)}
-.doc small{display:block;font-weight:400;font-size:11.5px;opacity:.9}
-.doc .dimg{display:block;border-radius:6px}.doc .dimg:focus-visible{outline:2px solid #fff;outline-offset:3px}
-@media(min-width:801px){.doc .dt{white-space:nowrap}}
-.doc .dl{display:flex;gap:6px;margin-top:2px}.doc .dl a{color:#fff;text-decoration:none;font:600 12px/1 Poppins,sans-serif;border:1.5px solid rgba(255,255,255,.75);border-radius:99px;padding:4px 10px}.doc .dl a:hover,.doc .dl a:focus-visible{background:#fff;color:#0071C1;outline:none}
-.doc .dl a.cur{background:#fff;color:#0071C1;border-color:#fff}
-@media(max-width:800px){.docs{width:100%;gap:10px;padding:0;background:none;backdrop-filter:none}.doc{flex:1;flex-direction:row;width:auto;text-align:left;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:8px 10px;gap:10px}.doc img{width:34px;box-shadow:none;border-radius:3px}.doc{display:grid;grid-template-columns:34px 1fr;column-gap:10px;row-gap:6px;align-items:center}.doc .dimg{grid-row:1/3}.doc .dt{align-self:end}.doc .dl{align-self:start;margin:0}.doc small{display:none}}
+.hero .docs{max-width:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:14px 0 0;font:500 13px/1.2 Poppins,sans-serif}
+.hero .docs .dlab{opacity:.85;font-weight:400}
+.hero .doc{display:inline-flex;align-items:center;gap:6px;padding:4px 5px 4px 11px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.38);color:#fff}
+.hero .doc svg{width:14px;height:14px;flex:none;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero .doc a{color:#fff;text-decoration:none;font:600 11.5px/1 Poppins,sans-serif;padding:4px 8px;border-radius:99px;border:1px solid rgba(255,255,255,.6)}
+.hero .doc a:hover,.hero .doc a:focus-visible{background:#fff;color:#0071C1;outline:none}
+.hero .doc a.cur{background:#fff;color:#0071C1;border-color:#fff}
 .hero .in{position:relative;z-index:1;padding:clamp(22px,2.6vw,40px) var(--padx) clamp(22px,2.4vw,36px)}
 .hero .sur{font:500 clamp(11px,.9vw,14px) Poppins,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.92;margin:0 0 8px}
 .hero h1{font:400 clamp(26px,2.75vw,44px)/1.08 "DM Serif Display",Georgia,serif;margin:0;text-wrap:balance}
@@ -308,10 +305,8 @@ ol.trace{margin:6px 0 0;padding-left:22px}ol.trace li{margin-bottom:8px}ol.trace
     <h1 data-en="Living alongside animal beings in urban areas">Cohabiter avec des êtres animaux en milieu urbain</h1>
     <p class="def" data-en="Animal beings in urban areas (also called “liminal”) are the wildlife species that live among us, in and around our cities: raccoons, squirrels, deer, Canada geese, coyotes…">Les êtres animaux en milieu urbain (aussi appelés « liminaires ») sont les espèces de la faune qui vivent parmi nous, en ville et autour : ratons laveurs, écureuils, cerfs, bernaches, coyotes…</p>
     <p class="chap" data-en="&lt;strong&gt;What should be done when a wildlife animal being is seen and its presence may require intervention?&lt;/strong&gt;&lt;br&gt;&lt;span class=&quot;long&quot;&gt;A simplified, step-by-step intervention path for municipalities and citizens.&lt;/span&gt;"><strong>Que faire quand un être animal de la faune est observé et que sa présence peut nécessiter une intervention ?</strong><br><span class="long">Un parcours d'intervention simplifié, étape par étape, pour les municipalités et les citoyens.</span></p>
+    <p class="docs"><span class="dlab" data-en="One-page documents (PDF):">Documents d'une page (PDF) :</span><span class="doc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span data-en="Decision tree">Arbre de décision</span><a href="docs/arbre-de-decision.pdf" target="_blank" rel="noopener" hreflang="fr" lang="fr" aria-label="Arbre de décision, PDF en français">FR</a><a href="docs/decision-tree.pdf" target="_blank" rel="noopener" hreflang="en" lang="en" aria-label="Decision tree, PDF in English">EN</a></span><span class="doc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span data-en="Method diagram">Schéma de la méthode</span><a href="docs/schema-de-la-methode.pdf" target="_blank" rel="noopener" hreflang="fr" lang="fr" aria-label="Schéma de la méthode, PDF en français">FR</a><a href="docs/method-diagram.pdf" target="_blank" rel="noopener" hreflang="en" lang="en" aria-label="Method diagram, PDF in English">EN</a></span></p>
   </div>
-  <div class="docs" aria-label="Documents à télécharger" data-en-aria="Documents to download">
-    <div class="doc" data-pdf-fr="docs/arbre-de-decision.pdf" data-pdf-en="docs/decision-tree.pdf"><a class="dimg" href="docs/arbre-de-decision.pdf" target="_blank" rel="noopener"><img src="docs/arbre-de-decision-vignette.jpg" data-src-en="docs/decision-tree-thumbnail.jpg" alt="" width="112" height="145"></a><span class="dt" data-en="Decision tree">Arbre de décision</span><small>PDF · 1 page</small><span class="dl"><a href="docs/arbre-de-decision.pdf" target="_blank" rel="noopener" hreflang="fr" lang="fr" aria-label="Arbre de décision, en français">FR</a><a href="docs/decision-tree.pdf" target="_blank" rel="noopener" hreflang="en" lang="en" aria-label="Decision tree, in English">EN</a></span></div>
-    <div class="doc" data-pdf-fr="docs/schema-de-la-methode.pdf" data-pdf-en="docs/method-diagram.pdf"><a class="dimg" href="docs/schema-de-la-methode.pdf" target="_blank" rel="noopener"><img src="docs/schema-de-la-methode-vignette.jpg" data-src-en="docs/method-diagram-thumbnail.jpg" alt="" width="112" height="145"></a><span class="dt" data-en="Method diagram">Schéma de la méthode</span><small>PDF · 1 page</small><span class="dl"><a href="docs/schema-de-la-methode.pdf" target="_blank" rel="noopener" hreflang="fr" lang="fr" aria-label="Schéma de la méthode, en français">FR</a><a href="docs/method-diagram.pdf" target="_blank" rel="noopener" hreflang="en" lang="en" aria-label="Method diagram, in English">EN</a></span></div>
   </div>
   </div>
 </section>
@@ -713,7 +708,7 @@ if(!EN){new MutationObserver(ms=>{for(const m of ms)for(const nd of m.addedNodes
 if(EN){document.querySelectorAll("[data-en]").forEach(el=>el.innerHTML=el.dataset.en);
   document.querySelectorAll("[data-en-aria]").forEach(el=>el.setAttribute("aria-label",el.dataset.enAria));
   document.querySelectorAll("[data-en-alt]").forEach(el=>el.alt=el.dataset.enAlt);}
-document.querySelectorAll(".doc").forEach(d=>{const h=EN?d.dataset.pdfEn:d.dataset.pdfFr;d.querySelector(".dimg").href=h;if(EN){const i=d.querySelector("img");i.src=i.dataset.srcEn}d.querySelectorAll(".dl a").forEach(a=>{if(a.getAttribute("href")===h)a.classList.add("cur")})});
+document.querySelectorAll(".hero .doc a").forEach(a=>{if(a.lang===(EN?"en":"fr"))a.classList.add("cur")});
 {const lg=document.getElementById("lang");if(lg){if(EN){lg.textContent="Français";lg.href="?lang=fr";lg.hreflang="fr";lg.lang="fr"}
   lg.title=EN?"Afficher le site en français":"View this site in English";
   lg.addEventListener("click",()=>{try{localStorage.setItem("daq-lang",EN?"fr":"en")}catch(_){}})}}

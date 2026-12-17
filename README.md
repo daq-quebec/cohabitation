@@ -15,7 +15,7 @@ Outil conçu et maintenu bénévolement par Charles Chaynes pour le DAQ. Pour to
 - `contenu.js` : **tous les textes en français** (situations, causes, mesures, délais, 22 fiches espèces, exemples). C'est le seul fichier à modifier pour changer un texte.
 - `contenu.en.js` : **les mêmes textes en anglais**, même structure et même ordre. Quand un texte change dans `contenu.js`, le changer aussi ici.
 - `logo-daq.png` : logo du DAQ.
-- `docs/` : les deux documents d'une page proposés dans le bandeau, en français (`arbre-de-decision.pdf`, `schema-de-la-methode.pdf`) et en anglais (`decision-tree.pdf`, `method-diagram.pdf`), et leurs vignettes. Chaque carte du bandeau a deux boutons FR / EN ; l'image ouvre la version de la langue affichée. Pour les mettre à jour, déposer un nouveau PDF sous le même nom, puis refaire la vignette (image JPEG de la page, 340 × 440 px).
+- `docs/` : les deux documents d'une page proposés sous le titre du bandeau, en français (`arbre-de-decision.pdf`, `schema-de-la-methode.pdf`) et en anglais (`decision-tree.pdf`, `method-diagram.pdf`), avec deux petits boutons FR / EN. Pour les mettre à jour, déposer un nouveau PDF sous le même nom (les fichiers `-vignette` / `-thumbnail` ne sont plus utilisés).
 - `apercu.jpg` : image d'aperçu affichée quand on partage le lien (réseaux sociaux, messageries).
 - Les exemples d’application (deux cas réels et un cas type, à titre indicatif) sont aussi dans `contenu.js` (bloc `DEMOS`) : textes par étape, choix, bilan prérempli, conclusion et sources.
 - `photos/` : une photo par espèce (Wikimedia Commons ; auteur et licence indiqués dans `contenu.js` et sur chaque fiche).
