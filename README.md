@@ -1,11 +1,11 @@
-# Cohabiter avec les êtres animaux liminaires : que faire ?
+# Cohabiter avec des êtres animaux en milieu urbain : que faire ?
 
 Outil en ligne du **DAQ (Droit animalier Québec)**, pour les municipalités et les citoyens.
 Il suit l'arbre de décision de la méthode, étape par étape (ÉTAPE 1 à 9, MESURES A, B, C et D, ÉCHEC).
 
 **Site : https://daq-quebec.github.io/cohabitation/** (français) · **English: https://daq-quebec.github.io/cohabitation/?lang=en**
 
-**Statut : version du 3 décembre 2026.** Les contenus évolueront au fil des réunions du DAQ.
+**Statut : version du 17 décembre 2026.** Les contenus évolueront au fil des réunions du DAQ.
 
 ## Responsable
 Outil conçu et maintenu bénévolement par Charles Chaynes pour le DAQ. Pour toute modification, le contacter ou modifier `contenu.js` comme expliqué ci-dessous.
@@ -15,6 +15,7 @@ Outil conçu et maintenu bénévolement par Charles Chaynes pour le DAQ. Pour to
 - `contenu.js` : **tous les textes en français** (situations, causes, mesures, délais, 22 fiches espèces, exemples). C'est le seul fichier à modifier pour changer un texte.
 - `contenu.en.js` : **les mêmes textes en anglais**, même structure et même ordre. Quand un texte change dans `contenu.js`, le changer aussi ici.
 - `logo-daq.png` : logo du DAQ.
+- `docs/` : les deux documents d'une page proposés dans le bandeau (`arbre-de-decision.pdf`, `schema-de-la-methode.pdf`) et leurs vignettes. Pour les mettre à jour, déposer un nouveau PDF sous le même nom, puis refaire la vignette (image JPEG de la page, 340 × 440 px).
 - `apercu.jpg` : image d'aperçu affichée quand on partage le lien (réseaux sociaux, messageries).
 - Les exemples d’application (deux cas réels et un cas type, à titre indicatif) sont aussi dans `contenu.js` (bloc `DEMOS`) : textes par étape, choix, bilan prérempli, conclusion et sources.
 - `photos/` : une photo par espèce (Wikimedia Commons ; auteur et licence indiqués dans `contenu.js` et sur chaque fiche).
