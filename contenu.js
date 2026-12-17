@@ -30,10 +30,10 @@ const ACTEURS = ["Le propriétaire du lieu ou de l'équipement","La municipalit�
 // Mesures générales (en plus des mesures propres à chaque espèce)
 // Description des mesures d'intervention (tableau 1 de la rédaction V8, version tous publics)
 const MESURES_INFO = {
-  A:{ex:"Bacs verrouillables, fermeture des abris et des accès, protection des bâtiments, élagage, information du public.",av:"Agit sur la cause ; aucun contact physique ; souvent peu coûteux ; effet durable.",cons:"Suppose la participation des citoyens et des propriétaires ; résultat parfois lent."},
-  B:{ex:"Effarouchement, répulsifs, fermeture des accès une fois l'être animal sorti (sortie à sens unique), conditionnement aversif.",av:"Aucun contact physique ; rapide à mettre en place ; se combine avec la mesure A.",cons:"Effet souvent temporaire (accoutumance) ; ne s'applique pas pendant la période de reproduction."},
-  C:{ex:"Contrôle de la fertilité, capture et relâche sur place ; déplacement en tout dernier.",av:"Agit sur la population sans mise à mort ; acceptable pour une grande partie du public.",cons:"Coût et expertise ; effet progressif ; stress de la capture ; déplacement risqué et souvent interdit."},
-  D:{ex:"Mise à mort des seuls individus en cause, par la méthode la moins douloureuse.",av:"Effet immédiat sur le nombre d'individus.",cons:"Souffrance et perte d'êtres animaux ; ne règle pas la cause ; souvent à refaire ; contestée par le public."}
+  A:{ex:"Bacs verrouillables, fermeture des abris et des accès, protection des bâtiments, élagage, information du public.",av:"Agit sur la cause ; aucun contact physique ; souvent peu coûteux ; effet durable.",cons:"Suppose la participation des citoyens et des propriétaires."},
+  B:{ex:"Effarouchement, répulsifs, fermeture des accès une fois l'être animal sorti (sortie à sens unique), conditionnement aversif.",av:"Aucun contact physique ; rapide à mettre en place ; se combine avec la mesure A.",cons:"Effet parfois temporaire (accoutumance) ; à éviter pendant la période de reproduction."},
+  C:{ex:"Contrôle de la fertilité, capture et relâche sur place ; déplacement en tout dernier.",av:"Agit sur la population sans tuer ; acceptable pour une grande partie du public.",cons:"Coût et expertise ; effet progressif ; stress de la capture ; déplacement risqué et souvent interdit."},
+  D:{ex:"Mise à mort des individus en cause, par la méthode la moins douloureuse.",av:"Effet immédiat sur le nombre d'individus.",cons:"Souffrance et perte d'êtres sentients ; ne règle pas la cause ; souvent à refaire ; contestée par le public."}
 };
 
 const MESURES = {

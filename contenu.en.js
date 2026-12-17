@@ -29,10 +29,10 @@ const ACTEURS = ["The owner of the site or equipment","The municipality","Citize
 
 // Description of the intervention measures (table 1 of the report, public version)
 const MESURES_INFO = {
-  A:{ex:"Locking bins, closing off shelters and entry points, protecting buildings, pruning, informing the public.",av:"Acts on the cause; no physical contact; often inexpensive; lasting effect.",cons:"Requires the participation of citizens and owners; results can be slow."},
-  B:{ex:"Hazing, repellents, closing entry points once the animal being has left (one-way exit), aversive conditioning.",av:"No physical contact; quick to set up; can be combined with measure A.",cons:"Effect often temporary (habituation); does not apply during the breeding season."},
+  A:{ex:"Locking bins, closing off shelters and entry points, protecting buildings, pruning, informing the public.",av:"Acts on the cause; no physical contact; often inexpensive; lasting effect.",cons:"Requires the participation of citizens and owners."},
+  B:{ex:"Hazing, repellents, closing entry points once the animal being has left (one-way exit), aversive conditioning.",av:"No physical contact; quick to set up; can be combined with measure A.",cons:"Effect sometimes temporary (habituation); to be avoided during the breeding season."},
   C:{ex:"Fertility control, capture and release on site; relocation only as a very last option.",av:"Acts on the population without killing; acceptable to a large part of the public.",cons:"Cost and expertise; gradual effect; stress of capture; relocation is risky and often prohibited."},
-  D:{ex:"Killing only the individuals involved, by the least painful method.",av:"Immediate effect on the number of individuals.",cons:"Suffering and loss of animal beings; does not address the cause; often has to be repeated; opposed by the public."}
+  D:{ex:"Killing the individuals involved, by the least painful method.",av:"Immediate effect on the number of individuals.",cons:"Suffering and loss of sentient beings; does not address the cause; often has to be repeated; opposed by the public."}
 };
 
 // General measures (in addition to each species' own measures)
