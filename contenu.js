@@ -30,10 +30,10 @@ const ACTEURS = ["Le propriétaire du lieu ou de l'équipement","La municipalit�
 // Mesures générales (en plus des mesures propres à chaque espèce)
 // Description des mesures d'intervention (tableau 1 de la rédaction V8, version tous publics)
 const MESURES_INFO = {
-  A:{ex:"Bacs verrouillables, fermeture des abris et des accès, protection des bâtiments, élagage, information du public.",av:"Agit sur la cause ; aucun contact physique ; souvent peu coûteux ; effet durable.",cons:"Suppose la participation des citoyens et des propriétaires."},
-  B:{ex:"Effarouchement, répulsifs, fermeture des accès une fois l'être animal sorti (sortie à sens unique), conditionnement aversif.",av:"Aucun contact physique ; rapide à mettre en place ; se combine avec la mesure A.",cons:"Effet parfois temporaire (accoutumance) ; à éviter pendant la période de reproduction."},
-  C:{ex:"Contrôle de la fertilité, capture et relâche sur place ; déplacement en tout dernier.",av:"Agit sur la population sans tuer ; acceptable pour une grande partie du public.",cons:"Coût et expertise ; effet progressif ; stress de la capture ; déplacement risqué et souvent interdit."},
-  D:{ex:"Mise à mort des individus en cause, par la méthode la moins douloureuse.",av:"Effet immédiat sur le nombre d'individus.",cons:"Souffrance et perte d'êtres sentients ; ne règle pas la cause ; souvent à refaire ; contestée par le public."}
+  A:{ex:"Bacs verrouillables, fermeture des abris et des accès, protection des bâtiments, élagage, information du public, etc.",av:"Agit sur la cause ; aucun contact physique ; souvent peu coûteux ; effet durable.",cons:"Suppose la participation des citoyens et des propriétaires."},
+  B:{ex:"Effarouchement, répulsifs, fermeture des accès une fois l'être animal sorti (sortie à sens unique), conditionnement aversif, etc.",av:"Aucun contact physique ; rapide à mettre en place ; se combine avec la mesure A.",cons:"Effet parfois temporaire (accoutumance) ; à éviter pendant la période de reproduction."},
+  C:{ex:"Contrôle de la fertilité, capture et relâche sur place ; déplacement en tout dernier, etc.",av:"Agit sur la population sans tuer ; acceptable pour une grande partie du public.",cons:"Coût et expertise ; effet progressif ; stress de la capture ; déplacement risqué et souvent interdit."},
+  D:{ex:"Mise à mort des individus en cause, par la méthode la moins douloureuse, etc.",av:"Effet immédiat sur le nombre d'individus.",cons:"Souffrance et perte d'êtres sentients ; ne règle pas la cause ; souvent à refaire ; contestée par le public."}
 };
 
 const MESURES = {
@@ -175,7 +175,7 @@ const ESPECES = [
   C:["Contrôle de la fertilité (priorité du Guide d'intervention auprès des cerfs de Virginie du DAQ, 2024)"],
   delai:"Une saison complète pour les mesures A et B ; plusieurs années pour le contrôle de la fertilité",
   attention:"Un faon seul n'est pas abandonné : sa mère le laisse caché et revient le nourrir. Ne pas le toucher. Nourrir les cerfs est interdit au Québec depuis 2023. Un cerf blessé, mort ou coincé se signale à SOS Braconnage – Urgence faune sauvage, 1 800 463-2191.",
-  sources:[{t:"Québec.ca · Fiche Cerf de Virginie",u:"https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/faune/animaux-sauvages-quebec/fiches-especes-fauniques/cerf-virginie"},{t:"DAQ · Guide d’intervention auprès des cerfs de Virginie (2024)",u:"https://daq.quebec"},{t:"Québec.ca · Bonnes pratiques pour cohabiter avec les animaux sauvages",u:"https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/faune/cohabiter-animaux-sauvages/bonnes-pratiques"}]},
+  sources:[{t:"Québec.ca · Fiche du cerf de Virginie",u:"https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/faune/animaux-sauvages-quebec/fiches-especes-fauniques/cerf-virginie"},{t:"DAQ · Guide d’intervention auprès des cerfs de Virginie (2024)",u:"https://daq.quebec"},{t:"Québec.ca · Bonnes pratiques pour cohabiter avec les animaux sauvages",u:"https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/faune/cohabiter-animaux-sauvages/bonnes-pratiques"}]},
  {nom:"Renard roux", photo:"photos/renard-roux.jpg", credit:"Photo : ClaudiaTen, CC BY-SA 4.0 (Wikimedia Commons)", groupe:"Faune périurbaine et forestière", grille:"FFDFFFDDFF",
   vie:"Actif surtout la nuit et au crépuscule, omnivore ; il chasse beaucoup de petits rongeurs.",
   besoins:"Un terrier pour élever les petits, parfois sous un cabanon.",
@@ -381,7 +381,7 @@ const DEMOS = {
     bilan:{avant:"Coupures électriques liées à la faune (ex. près de 3 000 abonnés privés de courant à Ahuntsic en mai 2016)",apres:"À mesurer : nombre de coupures après la pose des pare-animaux",org:"Hydro-Québec",lieu:"Ahuntsic, Montréal (réseau de distribution)",resp:"Hydro-Québec",resultat:"Réglé",
       marche:"Mesure A à grande échelle : pare-animaux sur les transformateurs et élagage des branches qui servent de pont.",
       suite:"Comparer le nombre de coupures avant et après, et le coût des pare-animaux au coût des coupures ; équiper les transformateurs semblables."},
-    verdict:"On pourrait croire à un problème connu et laissé sans réponse. En réalité, l'action d'Hydro-Québec entre exactement dans l'arbre : la bonne cause (l'accès), le bon acteur (le propriétaire de l'équipement) et une mesure A appliquée à grande échelle. Protéger l'équipement protège aussi l'écureuil, qui meurt électrocuté s'il touche les fils.",
+    verdict:"On pourrait croire à un problème connu et laissé sans réponse. En réalité, l'action d'Hydro-Québec entre exactement dans l'arbre de décision du DAQ : la bonne cause (l'accès), le bon acteur (le propriétaire de l'équipement) et une mesure A appliquée à grande échelle. Protéger l'équipement protège aussi l'écureuil, qui meurt électrocuté s'il touche les fils.",
     sources:[
       {t:"[1] Journal Métro (11 mai 2016). Un écureuil provoque une panne de courant en pleine heure de pointe.",u:"https://journalmetro.com/local/ahuntsic-cartierville/962203/un-ecureuil-provoque-une-panne-de-courant-en-pleine-heure-de-pointe/"},
       {t:"[2] Hydro-Québec (février 2026). Info-travaux Laval-les-Îles [dépliant].",u:"https://www.hydroquebec.com/data/projets/travaux-montreal-laval/pdf/Info-travaux_Laval-les-Iles_fev-2026.pdf"},
@@ -404,7 +404,7 @@ const DEMOS = {
     bilan:{avant:"Poubelles renversées, déchets dans la rue, plaintes au 311",apres:"À mesurer : plaintes au 311 après quelques semaines",org:"Municipalité ou arrondissement",lieu:"Un quartier résidentiel",resp:"Municipalité ou arrondissement, et citoyens",resultat:"Réglé",
       marche:"Mesures A et B combinées : bacs verrouillables, sortie des ordures le matin, composteurs fermés, information du quartier, arroseur à détecteur.",
       suite:"Comparer le nombre de plaintes au 311 avant et après et le coût des bacs ; appliquer aux autres secteurs."},
-    verdict:"L'arbre fonctionne aussi : citoyens et ville sont couverts, et le cas se règle sans toucher à l'être animal. Ce cas type, très fréquent en milieu urbain, n'est pas un cas sourcé.",
+    verdict:"L'arbre de décision du DAQ fonctionne aussi : citoyens et ville sont couverts, et le cas se règle sans toucher à l'être animal. Ce cas type, fréquent en milieu urbain, n'est pas un cas sourcé.",
     sources:[]},
 
   cerf:{titre:"Exemple mesures A, B, C et D", chemin:["A","B","C","D"], sous:"Les cerfs de Virginie (cas réel)",
@@ -422,23 +422,23 @@ const DEMOS = {
     choix:{e2:["nuisance"],e5:["epuisees"],e7:["echec"]},
     sel:{causes:[0,2,3],acteurs:[1,4,2],A:["Interdire et faire cesser le nourrissage","Panneaux, réduction de la vitesse et éclairage aux points de collision"],B:[],C:[]},
     autre:{A:"Plantation d'arbres sur 3,7 ha ; amende minimale de 300 $ à Montréal pour nourrissage",B:"Exclos : clôtures d'environ 2,5 m sur 0,5 ha qui protègent la repousse de la forêt",C:"Déplacement étudié puis écarté (risques de blessure ou de mort) ; contrôle de la fertilité évalué par le projet PARCS en santé, pas encore appliqué"},
-    delai:"",
+    delai:"Plusieurs années, depuis 2020",delaiC:"Non fixé",
     bilan:{avant:"165 cerfs en 2024 pour une capacité d'environ 25 ; forêt qui ne se régénère plus ; 86 collisions en 2022 et 2023",apres:"211 cerfs dénombrés à l'hiver 2026 ; aucun contrôle en 2025",org:"Ville de Montréal",lieu:"Parcs-nature de la Pointe-aux-Prairies et du Bois-d'Anjou",resp:"Ville de Montréal et ministère de l'Environnement, de la Faune et des Parcs",resultat:"Pas réglé",
       nombre:"Environ 112 cerfs abattus en octobre 2024 ; environ 190 visés par une seconde opération en 2026",
       marche:"Interdiction de nourrir, plantation d'arbres et exclos : utiles pour la forêt, mais insuffisants face à la croissance de la population.",
       pasmarche:"La population a augmenté de 253 % depuis 2021 ; aucun contrôle en 2025 ; le contrôle de la fertilité n'a pas encore été essayé.",
       suite:"Essayer réellement la mesure C (contrôle de la fertilité) avant toute nouvelle mise à mort, et comparer chaque étape : ce qui a été fait, combien de temps, avec quel résultat."},
-    verdict:"Application par la Ville : l'arbre permet de retracer chaque décision. Il fait ressortir que le contrôle de la fertilité (mesure C) a été étudié, mais pas essayé avant la mise à mort volontaire, alors que l'arbre ne mène à la mesure D que si aucune intervention n'a eu le résultat escompté.",
+    verdict:"Application par la Ville : l'arbre de décision du DAQ permet de retracer chaque décision. Il fait ressortir que le contrôle de la fertilité (mesure C) a été étudié, mais pas essayé avant la mise à mort volontaire, alors que cet arbre ne mène à la mesure D que si aucune intervention n'a eu le résultat escompté.",
     verdict2:"Application conforme au modèle : le modèle ne remet pas en cause les mesures A et B prises par la Ville. Il impose en revanche d'essayer réellement la mesure C, avec un délai et un suivi, avant d'envisager la mise à mort volontaire.",
     compare:{titre:"Comparatif : application par la Ville (2020 à 2026) et application conforme au modèle",
       lignes:[
-        ["ÉTAPE 4 · cadrage","Objectif de densité fixé pour l'abattage (5 à 7,5 cerfs/km²)","Objectif mesurable, délai précisé et coût sur plusieurs années fixés dès les mesures A et B"],
+        ["Étape 4 (cadre du projet)","Objectif de densité fixé pour l'abattage (5 à 7,5 cerfs/km²)","Objectif mesurable, délai précisé et coût sur plusieurs années fixés dès les mesures A et B"],
         ["Mesures A et B","Interdiction de nourrir, plantations, panneaux, exclos","Mêmes mesures, avec un suivi annuel des indicateurs"],
-        ["ÉTAPE 5","Population en hausse de 253 % depuis 2021","NON, mesures A et B épuisées : mesure C"],
-        ["MESURE C","Déplacement écarté ; contrôle de la fertilité étudié, non appliqué","Contrôle de la fertilité mis en œuvre (stérilisation, immunocontraception) [9][10][11]"],
-        ["ÉTAPE 7","Pas d'évaluation de la mesure C : passage direct à la mesure D","Évaluation après un délai de plusieurs années"],
-        ["MESURE D","Environ 112 cerfs abattus en 2024 ; environ 190 visés en 2026","Seulement si aucune intervention n'a eu le résultat escompté, en conformité avec la loi, en limitant le nombre d'individus visés"],
-        ["ÉTAPE 9 · bilan","Aucun contrôle en 2025, densité restée élevée","Suivi chaque année, bilan public des coûts et des résultats, partagé"]]},
+        ["Étape 5 (réglé ?)","Population en hausse de 253 % depuis 2021","NON, mesures A et B épuisées : mesure C"],
+        ["Mesure C","Déplacement écarté ; contrôle de la fertilité étudié, non appliqué","Contrôle de la fertilité mis en œuvre (stérilisation, immunocontraception) [9][10][11]"],
+        ["Étape 7 (réglé ?)","Pas d'évaluation de la mesure C : passage direct à la mesure D","Évaluation après un délai de plusieurs années"],
+        ["Mesure D","Environ 112 cerfs abattus en 2024 ; environ 190 visés en 2026","Seulement si aucune intervention n'a eu le résultat escompté, en conformité avec la loi, en limitant le nombre d'individus visés"],
+        ["Étape 9 (bilan)","Aucun contrôle en 2025, densité restée élevée","Suivi chaque année, bilan public des coûts et des résultats, partagé"]]},
     sources:[
       {t:"[5a] Ville de Montréal (30 avril 2024). Des actions nécessaires pour contrer les effets néfastes de la surpopulation de cerfs dans l'Est de Montréal [communiqué].",u:"https://montreal.ca/communiques-de-presse/des-actions-necessaires-pour-contrer-les-effets-nefastes-de-la-surpopulation-de-cerfs-dans-lest-de"},
       {t:"[5b] Ville de Montréal (mis à jour le 9 novembre 2026). Contrôle des populations des cerfs de Virginie.",u:"https://montreal.ca/articles/controle-des-populations-des-cerfs-de-virginie-68175"},

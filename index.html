@@ -96,17 +96,18 @@ a{color:var(--bluet)}
 .dot{flex:1 0 38px;text-align:center;font-size:14px;color:var(--mute)}
 .dot b{display:grid;place-items:center;width:38px;height:38px;margin:0 auto 4px;border-radius:50%;border:2px solid var(--line);font-size:16px;background:var(--bg)}
 .dot.fait b{background:#fff;border-color:var(--blue);color:var(--blue)}
-.dot.ici b{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 0 0 4px rgba(0,113,193,.22)}
+.dot.ici b{background:var(--vert);border-color:var(--vert);color:#fff;box-shadow:0 0 0 5px rgba(33,128,74,.25)}
+.dot.avant b{border-style:dashed}
 .dot:not(.fait):not(.ici){opacity:.55}
 button.dot{appearance:none;border:0;background:none;padding:0;font:inherit;color:var(--mute);cursor:pointer}
 button.dot:hover b,button.dot:focus-visible b{background:var(--blue2)}
 button.dot:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:10px}
-.dot.ici{color:var(--ink);font-weight:700}
+.dot.ici{color:var(--vert);font-weight:700}
 @media(max-width:600px){.rail{gap:2px}.dot{font-size:0;flex:1 0 30px}.dot b{font-size:14px;width:30px;height:30px}}
 .wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;padding:28px var(--padx) 44px}
 @media(max-width:1023px){.wrap{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--card);border:1px solid #e8ecf0;border-radius:24px;padding:clamp(20px,3vw,44px);box-shadow:0 10px 30px -22px rgba(0,40,80,.35)}
-.tag{display:inline-block;font-weight:600;font-size:14px;letter-spacing:.06em;color:#fff;background:#0071C1;border-radius:30px;padding:5px 14px;margin-bottom:12px}
+.tag{display:inline-block;font-weight:600;font-size:14px;letter-spacing:.06em;color:#fff;background:#21804a;border-radius:30px;padding:5px 14px;margin-bottom:12px}
 h2{margin:0 0 12px;font:600 clamp(26px,2.5vw,36px)/1.15 Poppins,sans-serif;color:#1d1d1d;text-wrap:balance}
 h3{margin:26px 0 10px;font-size:clamp(19px,1.5vw,22px)}
 h4{margin:14px 0 4px;font-size:16px}
@@ -245,7 +246,7 @@ footer{background:#fff;border-top:1px solid #eceff2;padding:46px var(--padx) 38p
 .print-only{display:none}
 p,li,dd,.opt span,.opt em,label.ck span,.ex,.alerte,.trio p,.ladder span,.ex3 span{text-wrap:pretty}
 .prog{height:4px;background:var(--line)}.prog i{display:block;height:100%;background:var(--blue);transition:width .5s cubic-bezier(.2,.7,.2,1)}
-.dot b{transition:background-color .3s,border-color .3s,color .3s,transform .3s}.dot.ici b{transform:scale(1.08)}
+.dot b{transition:background-color .3s,border-color .3s,color .3s,transform .3s}.dot.ici b{transform:scale(1.18)}
 .opt,.sp>button,.ex3 button,.btn,.chips button{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background-color .18s ease}
 @media(hover:hover){.opt:hover,.sp>button:hover,.ex3 button:hover{transform:translateY(-2px);box-shadow:0 8px 22px -12px rgba(0,60,110,.45)}.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px -8px rgba(0,60,110,.5)}}
 .btn:active,.opt:active{transform:translateY(0) scale(.99)}
@@ -291,6 +292,18 @@ ol.trace{margin:6px 0 0;padding-left:22px}ol.trace li{margin-bottom:8px}ol.trace
   .bilan{grid-template-columns:55mm 1fr}.bilan dt,.bilan dd{break-inside:avoid;border-bottom:1px solid #ddd;padding:4px 0}
   .pfoot{margin-top:18px;font-size:9pt;color:#444;border-top:1px solid #999;padding-top:8px}
 }
+.taglig{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin-bottom:12px}.taglig .tag{margin-bottom:0}
+.espchip{display:inline-flex;align-items:center;gap:8px;padding:4px 14px 4px 4px;border:1px solid var(--line);border-radius:99px;font-size:15px;background:var(--bg)}
+.espchip img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.opt .onum{display:inline-grid;place-items:center;width:28px;height:28px;margin-right:10px;border-radius:50%;background:var(--bluet);color:#fff;font-size:15px;font-style:normal;font-weight:700;vertical-align:2px}
+.choixnote{margin:0;font-size:15px;color:var(--mute);align-self:center}
+.rappel{position:sticky;top:6px;z-index:20;margin:0 0 16px;padding:8px 14px;border-radius:10px;background:var(--blue);color:#fff;font-size:15px;box-shadow:0 8px 20px -10px rgba(0,40,80,.55)}
+.rappel b{font-weight:700}
+#hautpage{position:fixed;right:18px;bottom:18px;z-index:40;width:48px;height:48px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 6px 18px -6px rgba(0,40,80,.6);opacity:0;pointer-events:none;transition:opacity .25s}
+#hautpage.vu{opacity:1;pointer-events:auto}#hautpage:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.fid a.flogo{display:inline-block}
+@media print{#hautpage,.espchip{display:none!important}}
+.fbas{padding-right:80px!important}
 </style>
 </head>
 <body>
@@ -320,7 +333,7 @@ ol.trace{margin:6px 0 0;padding-left:22px}ol.trace li{margin-bottom:8px}ol.trace
   </aside>
 </div>
 <footer>
-  <div class="fcol fid"><img src="logo-daq.png" alt="Logo du DAQ" data-en-alt="Logo of the DAQ"><p>Droit animalier Québec</p><div class="soc"><a href="https://www.facebook.com/DAQea" aria-label="Facebook · DAQ – Êtres animaux de la faune" data-en-aria="Facebook · DAQ – Wildlife animal beings"><svg viewBox="0 0 24 24"><path d="M14 8V6.5c0-.8.2-1.3 1.4-1.3H17V2.2C16.7 2.1 15.7 2 14.6 2 12.2 2 10.6 3.4 10.6 6.1V8H8v3.4h2.6V22H14V11.4h2.6L17 8z"/></svg></a><a href="https://www.linkedin.com/company/droit-animalier-quebec/" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg></a><a href="https://www.tiktok.com/@droit_animalier_quebec" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.1-2.8V9.1a6.4 6.4 0 1 0 5.5 6.3V8.6a7.9 7.9 0 0 0 4.6 1.5V6.7a4.6 4.6 0 0 1-4.6-4.7z"/></svg></a><a href="https://www.instagram.com/daq_quebec" aria-label="Instagram"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" style="fill:currentColor;stroke:none"/></svg></a><a href="mailto:info@daq.quebec" aria-label="Courriel" data-en-aria="Email"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7zm16 2.9-8 5-8-5V17h16z"/></svg></a></div></div>
+  <div class="fcol fid"><a class="flogo" href="https://daq.quebec" target="_blank" rel="noopener" aria-label="Site du DAQ (nouvel onglet)" data-en-aria="DAQ website (new tab)"><img src="logo-daq.png" alt="Logo du DAQ" data-en-alt="Logo of the DAQ"></a><p>Droit animalier Québec</p><div class="soc"><a href="https://www.facebook.com/DAQea" aria-label="Facebook · DAQ – Êtres animaux de la faune" data-en-aria="Facebook · DAQ – Wildlife animal beings"><svg viewBox="0 0 24 24"><path d="M14 8V6.5c0-.8.2-1.3 1.4-1.3H17V2.2C16.7 2.1 15.7 2 14.6 2 12.2 2 10.6 3.4 10.6 6.1V8H8v3.4h2.6V22H14V11.4h2.6L17 8z"/></svg></a><a href="https://www.linkedin.com/company/droit-animalier-quebec/" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg></a><a href="https://www.tiktok.com/@droit_animalier_quebec" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.1-2.8V9.1a6.4 6.4 0 1 0 5.5 6.3V8.6a7.9 7.9 0 0 0 4.6 1.5V6.7a4.6 4.6 0 0 1-4.6-4.7z"/></svg></a><a href="https://www.instagram.com/daq_quebec" aria-label="Instagram"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" style="fill:currentColor;stroke:none"/></svg></a><a href="mailto:info@daq.quebec" aria-label="Courriel" data-en-aria="Email"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7zm16 2.9-8 5-8-5V17h16z"/></svg></a></div></div>
   <div class="fcol"><h4 data-en="The tool">L'outil</h4><button data-home data-en="Tool home">Accueil de l'outil</button><button data-home data-ancre="exemples" data-en="Three examples">Trois exemples</button><button data-home data-ancre="apropos" data-en="About the tool">À propos de l'outil</button><a href="https://github.com/daq-quebec/cohabitation" data-en="Code and notes (GitHub)">Code et notice (GitHub)</a></div>
   <div class="fcol"><h4 data-en="The DAQ">Le DAQ</h4><a href="https://daq.quebec/a-propos/" data-en="About">À propos</a><a href="https://daq.quebec/etres-animaux/" data-en="Animal rescue">Secours animal</a><a href="https://daq.quebec/category/capsules/" data-en="Capsules">Capsules</a><a href="https://daq.quebec/infolettres-daq/" data-en="Newsletters">Infolettres</a></div>
   <div class="fcol"><h4 data-en="Get involved">Engagement</h4><a href="https://daq.quebec/faire-un-don/" data-en="Donate">Faire un don</a><a href="https://daq.quebec/devenir-membre/" data-en="Become a member">Devenez membre</a><a href="https://daq.quebec/stages/" data-en="Internships">Stages</a><a href="https://daq.quebec/nous-joindre/" data-en="Contact us">Nous joindre</a></div>
@@ -328,12 +341,13 @@ ol.trace{margin:6px 0 0;padding-left:22px}ol.trace li{margin-bottom:8px}ol.trace
 <div class="fbas"><span data-en="2026 © Droit animalier Québec - DAQ · The tool does not record any data: the report is sent to the DAQ only if you choose to send it · Photos: Wikimedia Commons (author and licence on each species sheet)">2026 © Droit animalier Québec - DAQ · Aucune donnée n'est enregistrée par l'outil : le bilan n'est envoyé au DAQ que si vous le choisissez · Photos : Wikimedia Commons (auteur et licence sur chaque fiche)</span><a href="https://daq.quebec/politique-confidentialite/" data-en="Privacy policy (in French)">Politique de confidentialité</a></div>
 
 
-<script>document.write('<script src="contenu'+(window.LANG==="en"?".en":"")+'.js?v=2026-12-17b"><\/script>')</script>
+<button id="hautpage" aria-label="Remonter en haut de la page" data-en-aria="Back to top" title="Remonter en haut">↑</button>
+<script>document.write('<script src="contenu'+(window.LANG==="en"?".en":"")+'.js?v=2026-12-21a"><\/script>')</script>
 <script>
 {
 const EN=window.LANG==="en";const T=(fr,en)=>EN?en:fr;
 const ETAPES=EN?["","Get to know the species","Assess the situation","Identify the cause and who can act","Measures A and B","Solved?","Measure C","Solved?","Measure D: failure","Review and report"]:["","Bien connaître l'espèce","Constat et étude de la situation","Identifier la cause et les intervenants","Mesures A et B","Réglé ?","Mesure C","Réglé ?","Mesure D : échec","Faire le bilan"];
-const neuf=()=>({page:"start",esp:null,sit:null,causes:[],acteurs:[],sel:{A:[],B:[],C:[]},autre:{causes:"",acteurs:"",A:"",B:"",C:""},
+const neuf=()=>({redo:[],page:"start",esp:null,sit:null,causes:[],acteurs:[],sel:{A:[],B:[],C:[]},autre:{causes:"",acteurs:"",A:"",B:"",C:""},
   delai:"",delaiC:"",rq:{e3:"",e4:"",e6:""},bil:{org:"",contact:"",lieu:"",date:"",resp:"",resultat:"",couts:"",avant:"",apres:"",nombre:"",marche:"",pasmarche:"",suite:""},
   hist:[],log:[],visits:{},demo:null});
 let S=neuf();
@@ -348,14 +362,16 @@ const demobar=()=>{const d=D();if(!d||S.page==="start")return"";const fin=S.page
   return `<div class="demobar"><div class="sp1"><b>${esc(d.sous)}</b> ${chem(d.chemin)}<br><span>${esc(d.titre)}</span><br><span class="lecture">${T("Exemple à titre indicatif, en lecture seule","Illustrative example, read-only")}</span></div>${fin?`<button data-propre>${T("Faire mon propre parcours","Start my own path")}</button>`:`<button data-next>${T("Étape suivante de l'exemple","Next step of the example")}</button>`}<button class="q" data-reset>${T("Quitter l'exemple","Leave the example")}</button></div>`};
 const srcList=l=>l&&l.length?`<ul class="srcs">${l.map(s=>`<li><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a></li>`).join("")}</ul>`:"";
 const hl=(p,id)=>{const d=D();if(!d||!d.choix[p])return"";const a=d.choix[p];return a[Math.min(vis(p),a.length-1)]===id?" demo":""};
-const tag=(n,t)=>`<div class="tag">${T("ÉTAPE","STEP")} ${n}${t?" · "+t:""}</div>`;
-const opt=(p,id,cls,t,s,e)=>`<button class="opt ${cls}${hl(p,id)}" data-go="${id}"><strong>${esc(t)}</strong>${s?`<span>${esc(s)}</span>`:""}${e?`<em>${esc(e)}</em>`:""}</button>`;
+const espChip=n=>{if(!S.esp||n<2)return"";const ph=photoDe(S.esp);return `<span class="espchip noprint">${ph?`<img src="${esc(ph)}" alt="">`:""}<span>${T("Espèce :","Species:")} <b>${esc(S.esp)}</b></span></span>`};
+const tag=(n,t)=>`<div class="taglig"><div class="tag">${T("ÉTAPE","STEP")} ${n}${t?" · "+t:""}</div>${espChip(n)}</div>`;
+const minus=x=>x?x.charAt(0).toLowerCase()+x.slice(1):x;
+const opt=(p,id,cls,t,s,e,no)=>`<button class="opt ${cls}${hl(p,id)}" data-go="${id}"><strong>${no?`<i class="onum" aria-hidden="true">${no}</i>`:""}${esc(t)}</strong>${s?`<span>${esc(s)}</span>`:""}${e?`<em>${esc(e)}</em>`:""}</button>`;
 const ck=(k,i,t,on)=>`<label class="ck"><input type="checkbox" data-k="${k}" data-v="${esc(i)}" ${on?"checked":""}><span>${esc(t)}</span></label>`;
 const cks=(k,list)=>list.map((t,i)=>ck(k,i,t,S[k].includes(i))).join("");
 const mks=(m,list)=>list.map(t=>ck("m"+m,t,t,S.sel[m].includes(t))).join("");
 const txt=(id,val,ph="")=>`<input type="text" data-t="${id}" value="${esc(val)}" placeholder="${esc(ph)}">`;
 const area=(id,val,ph="")=>`<textarea data-t="${id}" placeholder="${esc(ph)}">${esc(val)}</textarea>`;
-const nav=(next,label=T("Continuer","Continue"))=>`<div class="row">${S.hist.length?`<button class="btn sec" data-back>${T("Retour","Back")}</button>`:""}${next?`<button class="btn${D()?" demo":""}" data-go="${next}">${esc(label)}</button>`:""}</div>`;
+const nav=(next,label=T("Continuer","Continue"))=>{const d=D(),ls=T("Étape suivante de l'exemple","Next step of the example");return `<div class="row">${S.hist.length?`<button class="btn sec" data-back>${T("Retour","Back")}</button>`:""}${next?`<button class="btn${d?" demo":""}" data-go="${next}">${esc(d?ls:label)}</button>`:d?`<button class="btn demo" data-next>${esc(ls)}</button>`:`<p class="choixnote">${T("Choisissez une réponse ci-dessus pour passer à l'étape suivante.","Choose an answer above to go to the next step.")}</p>`}</div>`};
 const setT=(id,v)=>{const ks=id.split(".");const last=ks.pop();ks.reduce((o,k)=>o[k],S)[last]=v};
 const auj=()=>new Date().toLocaleDateString(EN?"en-CA":"fr-CA",{day:"numeric",month:"long",year:"numeric"});
 
@@ -417,14 +433,14 @@ const PAGES={
     <div class="ladder">
       ${(EN?[["A","v","MEASURE A","Adapt the site and your habits"],["B","v","MEASURE B","Keep the animal being away without physical contact"],["C","o","MEASURE C","Intervene without deliberate killing"],["D","r","MEASURE D: FAILURE","Deliberate killing, as a last resort, in compliance with the law"]]:[["A","v","MESURE A","Adapter le lieu et vos habitudes"],["B","v","MESURE B","Éloigner l'être animal sans contact physique"],["C","o","MESURE C","Intervenir sans mise à mort volontaire"],["D","r","MESURE D : ÉCHEC","Mise à mort volontaire, en dernier recours, en conformité avec la loi"]]).map(([k,c,b,t])=>`<div class="${c}"><b>${b}</b><span class="lt"><span class="ltt">${t}</span><span class="ld">${esc(MESURES_INFO[k].ex)}</span><span class="ld"><em>${T("Avantages :","Advantages:")}</em> ${esc(MESURES_INFO[k].av)}</span><span class="ld"><em>${T("À considérer :","To consider:")}</em> ${esc(MESURES_INFO[k].cons)}</span></span></div>`).join("")}
     </div>
-    <p class="mute pourquoi"><strong>${T("Pourquoi parler d'« échec » ?","Why call it a “failure”?")}</strong> ${T("La mise à mort ne règle pas la cause du problème et doit souvent être refaite. Y arriver veut dire que les autres mesures n'ont pas permis de cohabiter.","Killing does not address the cause of the problem and often has to be repeated. Reaching it means the other measures did not make it possible to live alongside the animal beings.")}</p>
+    <p class="mute pourquoi"><strong>${T("Pourquoi parler d'« échec » ?","Why call it a “failure”?")}</strong> ${T("La mise à mort ne règle pas la cause de la non-cohabitation et doit souvent être refaite.","Killing does not address the cause of the failure to coexist and often has to be repeated.")}</p>
     <div class="stitle" id="exemples"><small>${T("À titre indicatif","For illustration")}</small><b>${T("Exemples","Examples")}</b></div>
-    <p class="mute">${T("Deux cas réels et documentés, et un cas type très fréquent en milieu urbain. Suivez-les étape par étape, jusqu'au bilan.","Two real, documented cases and one typical case that is very common in cities. Follow them step by step, all the way to the report.")}</p>
+    <p class="mute">${T("Deux cas réels et documentés, et un cas type fréquent en milieu urbain. Suivez-les étape par étape, jusqu'au bilan.","Two real, documented cases and one typical case that is common in cities. Follow them step by step, all the way to the report.")}</p>
     <div class="ex3">${Object.entries(DEMOS).map(([k,d])=>`<button data-demo="${k}"><img src="${esc(photoDe(d.esp))}" alt=""><span>${chem(d.chemin)}<strong>${esc(d.sous)}</strong><small class="exm">${esc(d.titre)}</small></span></button>`).join("")}</div>
     <div class="stitle" id="apropos"><small>${T("Qui est derrière cet outil ?","Who is behind this tool?")}</small><b>${T("À propos de l'outil","About the tool")}</b></div>
     <div class="apropos">
-      ${EN?`<p>This tool was designed by <strong>the DAQ (Communauté Droit animalier Québec)</strong>, a charity dedicated to advancing animal ethics and animal law in Quebec.</p>`:`<p>Cet outil est conçu par <strong>le DAQ (Communauté Droit animalier Québec)</strong>, organisme de bienfaisance voué à l'avancement de l'éthique et du droit animalier au Québec.</p>`}
-      ${EN?`<p>The approach is partly based on the checklist in the <a href="https://daq.quebec/wp-content/uploads/2024/08/2024-08-28_Guide-des-cerfs_VDb.pdf" target="_blank" rel="noopener"><em>Guide d'intervention auprès des cerfs de Virginie</em></a> (guide on white-tailed deer, in French) published by the DAQ in 2024, extended to all animal beings in urban areas. The species sheets and the examples cite their sources, which are mostly in French.</p>`:`<p>La démarche s'inspire en partie de l'aide-mémoire du <a href="https://daq.quebec/wp-content/uploads/2024/08/2024-08-28_Guide-des-cerfs_VDb.pdf" target="_blank" rel="noopener"><em>Guide d'intervention auprès des cerfs de Virginie</em></a> publié par le DAQ en 2024, élargi à l'ensemble des êtres animaux en milieu urbain. Les fiches espèces et les exemples citent leurs sources.</p>`}
+      ${EN?`<p>This tool was designed by <strong>the DAQ</strong>.</p>`:`<p>Cet outil est conçu par <strong>le DAQ</strong>.</p>`}
+      ${EN?`<p>The approach is partly based on the checklist in the <a href="https://daq.quebec/wp-content/uploads/2024/08/2024-08-28_Guide-des-cerfs_VDb.pdf" target="_blank" rel="noopener"><em>Guide d'intervention auprès des cerfs de Virginie</em></a> (guide on white-tailed deer, in French) published by the DAQ in 2024, adapted to all animal beings in urban areas. The species sheets and the examples cite their sources, which are mostly in French.</p>`:`<p>La démarche s'inspire en partie de l'aide-mémoire du <a href="https://daq.quebec/wp-content/uploads/2024/08/2024-08-28_Guide-des-cerfs_VDb.pdf" target="_blank" rel="noopener"><em>Guide d'intervention auprès des cerfs de Virginie</em></a> publié par le DAQ en 2024, adapté à l'ensemble des êtres animaux en milieu urbain. Les fiches espèces et les exemples citent leurs sources.</p>`}
       <p class="mute">${T("Version du 3 décembre 2026 · Pour toute question, y compris des médias :","Version of December 3, 2026 · For any questions, including from the media:")} <a href="mailto:info@daq.quebec">info@daq.quebec</a></p>
     </div></div>`,
   e1:()=>`<div class="card anim">${tag(1)}<h2>${T("Bien connaître l'espèce","Get to know the species")}</h2>${note("e1")}
@@ -432,10 +448,10 @@ const PAGES={
     ${grille()}<div id="nav1">${nav(S.esp?"e2":null)}</div></div>`,
   e2:()=>{const s=SITUATIONS;return `<div class="card anim">${tag(2)}<h2>${T("Constat et étude de la situation","Assess the situation")}</h2>${note("e2")}
     <div class="choices deux">
-      ${opt("e2","presence","v",s.presence.titre,s.presence.texte,s.presence.ex)}
-      ${opt("e2","nuisance","b",s.nuisance.titre,s.nuisance.texte,s.nuisance.ex)}
-      ${opt("e2","imprevisible","o",s.imprevisible.titre,s.imprevisible.texte,s.imprevisible.ex)}
-      ${opt("e2","connu","p",s.connu.titre,s.connu.texte,s.connu.ex)}
+      ${opt("e2","presence","v",s.presence.titre,s.presence.texte,s.presence.ex,1)}
+      ${opt("e2","nuisance","b",s.nuisance.titre,s.nuisance.texte,s.nuisance.ex,2)}
+      ${opt("e2","imprevisible","o",s.imprevisible.titre,s.imprevisible.texte,s.imprevisible.ex,3)}
+      ${opt("e2","connu","p",s.connu.titre,s.connu.texte,s.connu.ex,4)}
     </div>${nav(null)}</div>`},
   pres:()=>`<div class="card anim">${tag(2,T("Simple présence","Simple presence"))}<h2>${T("Aucune action requise","No action required")}</h2>
     <div class="alerte v">${T("L'être animal vit à proximité sans causer de problème. Sa présence est normale : il fait partie de la vie en ville.","The animal being lives nearby without causing any problem. Its presence is normal: it is part of city life.")}</div>
@@ -463,11 +479,11 @@ const PAGES={
     ${delaiBloc("delai",T("Délai précisé pour juger du résultat","Time frame set to judge the result"))}
     <span class="lab">${T("Remarques","Notes")}</span>${area("rq.e4",S.rq.e4,T("Qui fait quoi, quand, à quel coût","Who does what, when, at what cost"))}
     ${nav("e5",T("Mesures en place : continuer","Measures in place: continue"))}</div>`,
-  e5:()=>`<div class="card anim">${tag(5)}<h2>${T("Le problème est-il réglé après le délai précisé","Is the problem solved after the time frame set")}${S.delai?` (${esc(S.delai)})`:""}${T(" ?","?")}</h2>${note("e5")}
+  e5:()=>`<div class="card anim">${tag(5)}<h2>${T("Le problème est-il réglé après le délai précisé","Is the problem solved after the time frame set")}${S.delai?` (${esc(minus(S.delai))})`:""}${T(" ?","?")}</h2>${note("e5")}
     <div class="choices">
-      ${opt("e5","ok","v",T("OUI, c'est réglé","YES, it is solved"),T("Passer à l'étape 9 : faire le bilan","Go to step 9: review and report"))}
-      ${opt("e5","autres","b",T("NON : tester d'autres mesures A et B","NO: try other measures A and B"),T("On remonte à l'étape 4","Back to step 4"))}
-      ${opt("e5","epuisees","o",T("NON, mesures A et B épuisées","NO, measures A and B exhausted"),T("Passer à l'étape 6 : mesure C","Go to step 6: measure C"))}
+      ${opt("e5","ok","v",T("OUI, c'est réglé","YES, it is solved"),T("Passer à l'étape 9 : faire le bilan","Go to step 9: review and report"),"",1)}
+      ${opt("e5","autres","b",T("NON : tester d'autres mesures A et B","NO: try other measures A and B"),T("On remonte à l'étape 4","Back to step 4"),"",2)}
+      ${opt("e5","epuisees","o",T("NON, mesures A et B épuisées","NO, measures A and B exhausted"),T("Passer à l'étape 6 : mesure C","Go to step 6: measure C"),"",3)}
     </div>${nav(null)}</div>`,
   e6:()=>`<div class="card anim">${tag(6,T("MESURE C","MEASURE C"))}<h2>${T("Intervenir sans mise à mort volontaire","Intervene without deliberate killing")}</h2>${note("e6")}
     <p class="mute">${T("Par des personnes qualifiées, en conformité avec la loi. Les mesures A et B déjà en place sont maintenues.","By qualified people, in compliance with the law. Measures A and B already in place are maintained.")}</p>
@@ -476,10 +492,10 @@ const PAGES={
     ${delaiBloc("delaiC",T("Délai précisé pour juger du résultat","Time frame set to judge the result"))}
     <span class="lab">${T("Remarques","Notes")}</span>${area("rq.e6",S.rq.e6,T("Qui intervient, autorisations, coût","Who intervenes, permits, cost"))}
     ${nav("e7",T("Mesure en place : continuer","Measure in place: continue"))}</div>`,
-  e7:()=>`<div class="card anim">${tag(7)}<h2>${T("Le problème est-il réglé après le délai précisé","Is the problem solved after the time frame set")}${S.delaiC?` (${esc(S.delaiC)})`:""}${T(" ?","?")}</h2>${note("e7")}
+  e7:()=>`<div class="card anim">${tag(7)}<h2>${T("Le problème est-il réglé après le délai précisé","Is the problem solved after the time frame set")}${S.delaiC?` (${esc(minus(S.delaiC))})`:""}${T(" ?","?")}</h2>${note("e7")}
     <div class="choices">
-      ${opt("e7","ok","v",T("OUI, c'est réglé","YES, it is solved"),T("Passer à l'étape 9 : faire le bilan","Go to step 9: review and report"))}
-      ${opt("e7","echec","r",T("NON, aucune intervention n'a eu le résultat escompté","NO, no intervention had the expected result"),T("Passer à l'étape 8","Go to step 8"))}
+      ${opt("e7","ok","v",T("OUI, c'est réglé","YES, it is solved"),T("Passer à l'étape 9 : faire le bilan","Go to step 9: review and report"),"",1)}
+      ${opt("e7","echec","r",T("NON, aucune intervention n'a eu le résultat escompté","NO, no intervention had the expected result"),T("Passer à l'étape 8","Go to step 8"),"",2)}
     </div>${nav(null)}</div>`,
   e8:()=>`<div class="card anim">${tag(8,T("MESURE D : ÉCHEC","MEASURE D: FAILURE"))}<h2>${T("Mise à mort volontaire","Deliberate killing")}</h2>${note("e8")}
     <div class="mesure r"><h3>${T("MESURE D : ÉCHEC – Mise à mort volontaire","MEASURE D: FAILURE – Deliberate killing")}</h3><p style="margin:0">${T("En dernier recours, en conformité avec la loi, seulement pour les individus en cause et par la méthode la moins douloureuse. Toutes les mesures A, B et C doivent avoir été essayées et documentées. C'est un échec de la cohabitation : le bilan doit expliquer pourquoi.","As a last resort, in compliance with the law, only for the individuals involved and by the least painful method. All measures A, B and C must have been tried and documented. It is a failure of coexistence: the report must explain why.")}</p></div>
@@ -517,7 +533,7 @@ const PAGES={
     <span class="lab">${T("À refaire ou à éviter si la situation se reproduit","To repeat or avoid if the situation happens again")}</span>${area("bil.suite",b.suite)}
     <div class="envoi"><h3>${T("Conserver et transmettre le bilan","Keep and send the report")}</h3>
       <p>${T("Imprimez le bilan ou enregistrez-le en PDF (choisir « Enregistrer au format PDF » comme imprimante). Vous pouvez aussi l'envoyer au DAQ : votre logiciel de courriel s'ouvre avec le bilan déjà rédigé, et vous pouvez y joindre le PDF.","Print the report or save it as a PDF (choose “Save as PDF” as the printer). You can also send it to the DAQ: your email program opens with the report already written, and you can attach the PDF.")}</p>
-      <div class="row" style="margin-top:8px"><button class="btn" data-print>${T("Imprimer ou enregistrer en PDF","Print or save as PDF")}</button><button class="btn" data-mail>${T("Envoyer le bilan au DAQ","Send the report to the DAQ")}</button><button class="btn sec" id="copier">${T("Copier le bilan","Copy the report")}</button></div>
+      <div class="row" style="margin-top:8px"><button class="btn" data-print>${T("Imprimer ou enregistrer en PDF","Print or save as PDF")}</button><button class="btn" data-mail>${T("Envoyer le bilan au DAQ (à des fins de recherche)","Send the report to the DAQ (for research purposes)")}</button><button class="btn sec" id="copier">${T("Copier le bilan","Copy the report")}</button></div>
       <p class="mute" id="copie" style="margin:10px 0 0">${T("Adresse du DAQ :","DAQ email address:")} ${esc(DAQ.courriel)}</p></div>
     </div>
     <div class="print-only pfoot">${T("Bilan produit avec l'outil en ligne « Cohabiter avec des êtres animaux en milieu urbain » du DAQ, Droit animalier Québec","Report produced with the DAQ online tool “Living alongside animal beings in urban areas”, Droit animalier Québec")} · ${esc(DAQ.site.replace("https://",""))} · ${esc(DAQ.courriel)}</div>
@@ -566,11 +582,13 @@ function go(id){
   if(S.page==="e2") S.sit=id;
   if(S.log.length){const last=S.log[S.log.length-1];if(DEC[id])last.d=DEC[id];last.info=infoPage(last.p)}
   const p=ROUTE[id]||id;
-  S.hist.push(S.page);S.visits[p]=(S.visits[p]||0)+1;S.log.push({p,t:LOGTXT[p]||p});
+  if(S.redo.length&&S.redo[0]===id)S.redo.shift();else S.redo=[];
+  S.hist.push(S.page);S.visits[p]=(S.visits[p]||0)+1;S.log.push({p,t:LOGTXT[p]||p,id});
   S.page=p;render();haut();
 }
 function retourEtape(k){let g=60;while(g--&&S.hist.length&&num(S.page)!==k)back();haut()}
-function back(){if(!S.hist.length)return;const l=S.log.pop();if(l)S.visits[l.p]--;if(S.log.length){delete S.log[S.log.length-1].d;delete S.log[S.log.length-1].info}S.page=S.hist.pop();render()}
+function avanceEtape(k){let g=60;while(g--&&S.redo.length&&num(S.page)!==k)go(S.redo[0]);haut()}
+function back(){if(!S.hist.length)return;const l=S.log.pop();if(l){S.visits[l.p]--;if(l.id)S.redo.unshift(l.id)}if(S.log.length){delete S.log[S.log.length-1].d;delete S.log[S.log.length-1].info}S.page=S.hist.pop();render()}
 function renderLog(){
   const lg=document.getElementById("log");
   lg.innerHTML=(D()?`<p class="mute" style="margin:0 0 8px"><b>${esc(D().sous)}</b> ${chem(D().chemin)}<br>${T("Boutons en pointillés : le choix fait dans l'exemple.","Dotted buttons: the choice made in the example.")}</p>`:"")+
@@ -579,9 +597,9 @@ function renderLog(){
 function render(){
   const n=num(S.page);
   {const r=document.getElementById("rail"),pr=document.getElementById("prog").parentNode;r.style.display=pr.style.display=S.page==="start"?"none":""}
-  const faites=new Set(S.log.slice(0,-1).map(l=>num(l.p)));
-  document.getElementById("rail").innerHTML=ETAPES.slice(1).map((t,i)=>{const k=i+1;return k===n?`<div class="dot ici" aria-current="step"><b>${k}</b>${esc(t)}</div>`:faites.has(k)?`<button class="dot fait" data-etape="${k}" title="${esc(T("Revenir à l'étape ","Back to step ")+k+" · "+t)}"><b>${k}</b></button>`:`<div class="dot" aria-disabled="true"><b>${k}</b></div>`}).join("");
-  document.getElementById("main").innerHTML=PAGES[S.page]().replace('<div class="card anim">','<div class="card anim">'+demobar());
+  const faites=new Set(S.log.slice(0,-1).map(l=>num(l.p)));const avant=new Set(S.redo.map(i=>num(ROUTE[i]||i)));
+  document.getElementById("rail").innerHTML=ETAPES.slice(1).map((t,i)=>{const k=i+1;return k===n?`<div class="dot ici" aria-current="step"><b>${k}</b>${esc(t)}</div>`:faites.has(k)?`<button class="dot fait" data-etape="${k}" title="${esc(T("Revenir à l'étape ","Back to step ")+k+" · "+t)}"><b>${k}</b></button>`:avant.has(k)?`<button class="dot fait avant" data-avance="${k}" title="${esc(T("Revenir à l'étape ","Return to step ")+k+" · "+t+T(" (déjà faite)"," (already done)"))}"><b>${k}</b></button>`:`<div class="dot" aria-disabled="true"><b>${k}</b></div>`}).join("");
+  document.getElementById("main").innerHTML=PAGES[S.page]().replace('<div class="card anim">','<div class="card anim">'+demobar()+(D()&&S.page==="e9"?`<div class="rappel noprint">${T("Exemple : bilan","Example: report")} · <b>${esc(D().sous)}</b></div>`:""));
   document.getElementById("prog").style.width=(n/9*100)+"%";
   if(S.page==="e1"&&S.esp) placerFiche(D()&&vis("e1")===0&&S.hist.length<=1);
   if(D()&&S.page!=="start") verrouiller();
@@ -643,13 +661,14 @@ function choisirEspece(nom){
   placerFiche(true);
   if(tr.top>innerHeight*.5||tr.top<60) window.scrollBy({top:tr.top-96,behavior:doux()?"smooth":"auto"});
 }
+addEventListener("scroll",()=>{const h=document.getElementById("hautpage");if(h)h.classList.toggle("vu",scrollY>500)},{passive:true});
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(S.page==="e1"&&S.esp)placerFiche(false)},150)});
 function ext(){document.querySelectorAll('a[href^="http"]').forEach(a=>{if(!a.target){a.target="_blank";a.rel="noopener"}})}
 function verrouiller(){
   const m=document.getElementById("main");const c=m.querySelector(".card");if(c)c.classList.add("demo-on");
   m.querySelectorAll("input,textarea,select").forEach(el=>{el.disabled=true;el.setAttribute("aria-readonly","true")});
   m.querySelectorAll(".opt:not(.demo),[data-esp],[data-delai]").forEach(b=>{b.disabled=true;b.title=T("Exemple en lecture seule","Read-only example")});
-  m.querySelectorAll('.row [data-go="e2"],[data-reset].btn').forEach(b=>b.style.display="none");
+  m.querySelectorAll('.row [data-go="e2"]:not(.demo),[data-reset].btn').forEach(b=>b.style.display="none");
 }
 const majBilan=()=>{const d=document.getElementById("bilan-dl");if(d)d.innerHTML=dlHTML()};
 const doux=()=>!matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -660,6 +679,8 @@ document.addEventListener("click",e=>{
   if(t.dataset.home!==undefined){S=neuf();render();const an=t.dataset.ancre&&document.getElementById(t.dataset.ancre);
     if(an)an.scrollIntoView({behavior:doux()?"smooth":"auto",block:"start"});else window.scrollTo({top:0,behavior:doux()?"smooth":"auto"});return}
   if(t.dataset.etape){retourEtape(+t.dataset.etape);return}
+  if(t.dataset.avance){avanceEtape(+t.dataset.avance);return}
+  if(t.id==="hautpage"){window.scrollTo({top:0,behavior:doux()?"smooth":"auto"});return}
   if(t.dataset.go) go(t.dataset.go);
   else if(t.dataset.back!==undefined) back();
   else if(t.dataset.propre!==undefined){S=neuf();go("e1")}
@@ -676,7 +697,7 @@ document.addEventListener("click",e=>{
   else if(t.dataset.demo){
     const k=t.dataset.demo,d=DEMOS[k],s=d.sel;S=neuf();S.demo=k;S.esp=d.esp;
     S.causes=[...s.causes];S.acteurs=[...s.acteurs];["A","B","C"].forEach(m=>S.sel[m]=[...s[m]]);
-    Object.assign(S.autre,d.autre||{});S.delai=d.delai||"";Object.assign(S.bil,d.bilan||{});
+    Object.assign(S.autre,d.autre||{});S.delai=d.delai||"";S.delaiC=d.delaiC||"";Object.assign(S.bil,d.bilan||{});
     go("e1");
   }
   else if(t.id==="copier"){

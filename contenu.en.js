@@ -29,10 +29,10 @@ const ACTEURS = ["The owner of the site or equipment","The municipality","Citize
 
 // Description of the intervention measures (table 1 of the report, public version)
 const MESURES_INFO = {
-  A:{ex:"Locking bins, closing off shelters and entry points, protecting buildings, pruning, informing the public.",av:"Acts on the cause; no physical contact; often inexpensive; lasting effect.",cons:"Requires the participation of citizens and owners."},
-  B:{ex:"Hazing, repellents, closing entry points once the animal being has left (one-way exit), aversive conditioning.",av:"No physical contact; quick to set up; can be combined with measure A.",cons:"Effect sometimes temporary (habituation); to be avoided during the breeding season."},
-  C:{ex:"Fertility control, capture and release on site; relocation only as a very last option.",av:"Acts on the population without killing; acceptable to a large part of the public.",cons:"Cost and expertise; gradual effect; stress of capture; relocation is risky and often prohibited."},
-  D:{ex:"Killing the individuals involved, by the least painful method.",av:"Immediate effect on the number of individuals.",cons:"Suffering and loss of sentient beings; does not address the cause; often has to be repeated; opposed by the public."}
+  A:{ex:"Locking bins, closing off shelters and entry points, protecting buildings, pruning, informing the public, etc.",av:"Acts on the cause; no physical contact; often inexpensive; lasting effect.",cons:"Requires the participation of citizens and owners."},
+  B:{ex:"Hazing, repellents, closing entry points once the animal being has left (one-way exit), aversive conditioning, etc.",av:"No physical contact; quick to set up; can be combined with measure A.",cons:"Effect sometimes temporary (habituation); to be avoided during the breeding season."},
+  C:{ex:"Fertility control, capture and release on site; relocation only as a very last option, etc.",av:"Acts on the population without killing; acceptable to a large part of the public.",cons:"Cost and expertise; gradual effect; stress of capture; relocation is risky and often prohibited."},
+  D:{ex:"Killing the individuals involved, by the least painful method, etc.",av:"Immediate effect on the number of individuals.",cons:"Suffering and loss of sentient beings; does not address the cause; often has to be repeated; opposed by the public."}
 };
 
 // General measures (in addition to each species' own measures)
@@ -379,7 +379,7 @@ const DEMOS = {
     bilan:{avant:"Wildlife-related power outages (e.g. nearly 3,000 customers without power in Ahuntsic in May 2016)",apres:"To be measured: number of outages after the animal guards are installed",org:"Hydro-Québec",lieu:"Ahuntsic, Montreal (distribution grid)",resp:"Hydro-Québec",resultat:"Solved",
       marche:"Measure A on a large scale: animal guards on transformers and pruning of the branches that act as bridges.",
       suite:"Compare the number of outages before and after, and the cost of the animal guards with the cost of the outages; equip similar transformers."},
-    verdict:"One might think this is a known problem left unaddressed. In fact, Hydro-Québec's action fits the decision tree exactly: the right cause (access), the right actor (the owner of the equipment) and a measure A applied on a large scale. Protecting the equipment also protects the squirrel, which is electrocuted if it touches the wires.",
+    verdict:"One might think this is a known problem left unaddressed. In fact, Hydro-Québec's action fits the DAQ decision tree exactly: the right cause (access), the right actor (the owner of the equipment) and a measure A applied on a large scale. Protecting the equipment also protects the squirrel, which is electrocuted if it touches the wires.",
     sources:[
       {t:"[1] Journal Métro (11 mai 2016). Un écureuil provoque une panne de courant en pleine heure de pointe.",u:"https://journalmetro.com/local/ahuntsic-cartierville/962203/un-ecureuil-provoque-une-panne-de-courant-en-pleine-heure-de-pointe/"},
       {t:"[2] Hydro-Québec (février 2026). Info-travaux Laval-les-Îles [dépliant].",u:"https://www.hydroquebec.com/data/projets/travaux-montreal-laval/pdf/Info-travaux_Laval-les-Iles_fev-2026.pdf"},
@@ -402,7 +402,7 @@ const DEMOS = {
     bilan:{avant:"Bins tipped over, waste in the street, 311 complaints",apres:"To be measured: 311 complaints after a few weeks",org:"Municipality or borough",lieu:"A residential neighbourhood",resp:"Municipality or borough, and citizens",resultat:"Solved",
       marche:"Measures A and B combined: locking bins, putting garbage out in the morning, closed composters, informing the neighbourhood, motion-activated sprinkler.",
       suite:"Compare the number of 311 complaints before and after and the cost of the bins; apply to other areas."},
-    verdict:"The decision tree works here too: citizens and the city are covered, and the case is solved without touching the animal being. This typical case, very common in urban areas, is not a sourced case.",
+    verdict:"The DAQ decision tree works here too: citizens and the city are covered, and the case is solved without touching the animal being. This typical case, common in urban areas, is not a sourced case.",
     sources:[]},
 
   cerf:{titre:"Example: measures A, B, C and D", chemin:["A","B","C","D"], sous:"White-tailed deer (real case)",
@@ -420,23 +420,23 @@ const DEMOS = {
     choix:{e2:["nuisance"],e5:["epuisees"],e7:["echec"]},
     sel:{causes:[0,2,3],acteurs:[1,4,2],A:["Ban and stop feeding","Signs, lower speed limits and lighting at collision points"],B:[],C:[]},
     autre:{A:"Tree planting over 3.7 ha; minimum fine of $300 in Montreal for feeding",B:"Exclosures: fences about 2.5 m high over 0.5 ha that protect the forest's regrowth",C:"Relocation studied then ruled out (risk of injury or death); fertility control assessed by the PARCS en santé project, not yet applied"},
-    delai:"",
+    delai:"Several years, since 2020",delaiC:"Not set",
     bilan:{avant:"165 deer in 2024 for a capacity of about 25; forest no longer regenerating; 86 collisions in 2022 and 2023",apres:"211 deer counted in winter 2026; no population control in 2025",org:"City of Montreal",lieu:"Pointe-aux-Prairies and Bois-d'Anjou nature parks",resp:"City of Montreal and Quebec's Ministry of the Environment, Wildlife and Parks",resultat:"Not solved",
       nombre:"About 112 deer killed in October 2024; about 190 targeted by a second operation in 2026",
       marche:"Ban on feeding, tree planting and exclosures: useful for the forest, but not enough given the population growth.",
       pasmarche:"The population has grown by 253% since 2021; no population control in 2025; fertility control has not yet been tried.",
       suite:"Actually try measure C (fertility control) before any further killing, and compare each step: what was done, for how long, with what result."},
-    verdict:"Application by the City: the decision tree makes it possible to trace every decision. It shows that fertility control (measure C) was studied but not tried before the intentional killing, whereas the tree only leads to measure D if no intervention has achieved the expected result.",
+    verdict:"Application by the City: the DAQ decision tree makes it possible to trace every decision. It shows that fertility control (measure C) was studied but not tried before the intentional killing, whereas this tree only leads to measure D if no intervention has achieved the expected result.",
     verdict2:"Application in line with the model: the model does not call into question the measures A and B taken by the City. It does, however, require actually trying measure C, with a time frame and monitoring, before considering intentional killing.",
     compare:{titre:"Comparison: application by the City (2020 to 2026) and application in line with the model",
       lignes:[
-        ["STEP 4 · framing","Density target set for the cull (5 to 7.5 deer/km²)","Measurable objective, time frame and multi-year cost set from measures A and B onwards"],
+        ["Step 4 (project framework)","Density target set for the cull (5 to 7.5 deer/km²)","Measurable objective, time frame and multi-year cost set from measures A and B onwards"],
         ["Measures A and B","Ban on feeding, plantings, signs, exclosures","Same measures, with yearly monitoring of indicators"],
-        ["STEP 5","Population up 253% since 2021","NO, measures A and B exhausted: measure C"],
-        ["MEASURE C","Relocation ruled out; fertility control studied, not applied","Fertility control implemented (sterilization, immunocontraception) [9][10][11]"],
-        ["STEP 7","No assessment of measure C: straight to measure D","Assessment after a time frame of several years"],
-        ["MEASURE D","About 112 deer killed in 2024; about 190 targeted in 2026","Only if no intervention has achieved the expected result, in compliance with the law, limiting the number of individuals targeted"],
-        ["STEP 9 · report","No population control in 2025, density still high","Monitoring every year, public report on costs and results, shared"]]},
+        ["Step 5 (solved?)","Population up 253% since 2021","NO, measures A and B exhausted: measure C"],
+        ["Measure C","Relocation ruled out; fertility control studied, not applied","Fertility control implemented (sterilization, immunocontraception) [9][10][11]"],
+        ["Step 7 (solved?)","No assessment of measure C: straight to measure D","Assessment after a time frame of several years"],
+        ["Measure D","About 112 deer killed in 2024; about 190 targeted in 2026","Only if no intervention has achieved the expected result, in compliance with the law, limiting the number of individuals targeted"],
+        ["Step 9 (report)","No population control in 2025, density still high","Monitoring every year, public report on costs and results, shared"]]},
     sources:[
       {t:"[5a] Ville de Montréal (30 avril 2024). Des actions nécessaires pour contrer les effets néfastes de la surpopulation de cerfs dans l'Est de Montréal [communiqué].",u:"https://montreal.ca/communiques-de-presse/des-actions-necessaires-pour-contrer-les-effets-nefastes-de-la-surpopulation-de-cerfs-dans-lest-de"},
       {t:"[5b] Ville de Montréal (mis à jour le 9 novembre 2026). Contrôle des populations des cerfs de Virginie.",u:"https://montreal.ca/articles/controle-des-populations-des-cerfs-de-virginie-68175"},
