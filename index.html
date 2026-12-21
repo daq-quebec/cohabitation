@@ -326,6 +326,7 @@ dialog#avdlg .row{margin-top:18px}
 .ress b{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
 .ress a{font-size:18px;font-weight:600;color:var(--bluet);text-decoration:none;white-space:nowrap}.ress a.lien{font-size:15px;white-space:normal;text-decoration:underline}
 .ress span{font-size:16px}
+.ress small.note{display:block;margin-top:3px;font-size:13.5px;color:var(--mute)}
 .rtit{margin:18px 0 8px;font-size:18px}
 .docsr small{display:block;color:var(--mute);font-size:13.5px;margin:-2px 0 8px}
 .docsr .fren{display:flex;gap:8px}.docsr .fren a{font-size:15px;padding:4px 14px;border:2px solid var(--blue);border-radius:99px}
@@ -580,10 +581,10 @@ const PAGES={
 const AV_COURT=T("Cet outil est fourni à titre informatif et ne remplace pas l'avis d'un spécialiste de la faune ou d'une autorité compétente. Avant toute intervention, assurez-vous de sa légalité et de sa sécurité ainsi que du respect du bien-être des êtres animaux concernés.","This tool is provided for information purposes and does not replace the advice of a wildlife specialist or a competent authority. Before any intervention, make sure it is lawful and safe and that it respects the well-being of the animal beings concerned.");
 const AV_LIEN=T("Consulter l'avertissement complet et les conditions d'utilisation","Read the full disclaimer and terms of use");
 const AV_LONG=EN?["This decision-support tool is provided for information and educational purposes, to encourage harmonious and responsible coexistence with wildlife animal beings in urban areas. The presence of a wildlife animal being in an urban area does not necessarily justify an intervention. Preventive, non-invasive and non-lethal measures must be favoured.","The information and intervention measures proposed are general in nature and cannot replace an assessment by a qualified specialist or a competent authority. Before undertaking any intervention, it is recommended to consult, depending on the circumstances, a wildlife specialist, a veterinarian, the ministry responsible for wildlife in Quebec or your municipality.","Any intervention must be carried out in compliance with the applicable laws and regulations, public safety, and the protection, well-being and biological needs of the animal beings concerned."]:["Cet outil d'aide à la décision est fourni à des fins informatives et éducatives afin de favoriser une cohabitation harmonieuse et responsable avec les êtres animaux de la faune en milieu urbain. La présence d'un être animal de la faune en milieu urbain ne justifie pas nécessairement une intervention. Les mesures préventives, non invasives et non létales doivent être privilégiées.","Les renseignements et les mesures d'intervention proposés sont de nature générale et ne sauraient se substituer à une évaluation effectuée par un spécialiste qualifié ou une autorité compétente. Avant d'entreprendre toute intervention, il est recommandé de consulter, selon les circonstances, un spécialiste de la faune, un médecin vétérinaire, le ministère responsable de la faune au Québec ou sa municipalité.","Toute intervention doit être effectuée dans le respect des lois et règlements applicables, de la sécurité du public ainsi que de la protection, du bien-être et des impératifs biologiques des êtres animaux concernés."];
-const RESS=EN?[["Ministry responsible for wildlife – general information","1 877 346-6763","+18773466763"],["SOS Braconnage – Urgence faune sauvage (wildlife emergency)","1 800 463-2191","+18004632191"],["Municipality","311, where this service is offered",""],["Info-Santé (health information)","811","811"],["Immediate danger to human safety","911","911"]]:[["Ministère responsable de la faune – renseignements généraux","1 877 346-6763","+18773466763"],["SOS Braconnage – Urgence faune sauvage","1 800 463-2191","+18004632191"],["Municipalité","311, lorsque ce service est offert",""],["Info-Santé","811","811"],["Danger immédiat pour la sécurité humaine","911","911"]];
+const RESS=EN?[["Ministry responsible for wildlife – general information","1 877 346-6763","+18773466763"],["SOS Braconnage – Urgence faune sauvage (wildlife emergency)","1 800 463-2191","+18004632191"],["Municipality","311","311","Where this service is offered"],["Info-Santé (health information)","811","811"],["Immediate danger to human safety","911","911"]]:[["Ministère responsable de la faune – renseignements généraux","1 877 346-6763","+18773466763"],["SOS Braconnage – Urgence faune sauvage","1 800 463-2191","+18004632191"],["Municipalité","311","311","Lorsque ce service est offert"],["Info-Santé","811","811"],["Danger immédiat pour la sécurité humaine","911","911"]];
 const RESS_LIEN={t:T("Bonnes pratiques à adopter en présence d'animaux sauvages","Bonnes pratiques à adopter en présence d'animaux sauvages (good practices, in French)"),u:"https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/biodiversite/faune/cohabiter-animaux-sauvages/bonnes-pratiques"};
 const telA=(n,h)=>h?`<a href="tel:${h}">${esc(n)}</a>`:`<span>${esc(n)}</span>`;
-const ressHTML=()=>`<div class="ress">${RESS.map(r=>`<div><b>${esc(r[0])}</b>${telA(r[1],r[2])}</div>`).join("")}</div>`;
+const ressHTML=()=>`<div class="ress">${RESS.map(r=>`<div><b>${esc(r[0])}</b>${telA(r[1],r[2])}${r[3]?`<small class="note">${esc(r[3])}</small>`:""}</div>`).join("")}</div>`;
 const QC="https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/faune/cohabiter-animaux-sauvages/";
 const DOCS=[
  {t:T("Arbre de décision","Decision tree"),s:T("Document d'une page (PDF) · DAQ","One-page document (PDF) · DAQ"),l:[["FR","docs/arbre-de-decision.pdf"],["EN","docs/decision-tree.pdf"]]},
@@ -805,21 +806,30 @@ function veuve(root){
     if(el.querySelector("p,div,ul,ol,li,h1,h2,h3,button,img,svg"))continue;
     const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let last=null,n;
     while(n=w.nextNode()){
-      if(/ [\u2013\u2014\u00b7] /.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/ ([\u2013\u2014\u00b7]) /g,"\u00a0$1 ");
-      if(/\S/.test(n.nodeValue))last=n;
+      if(n.__g!==undefined&&n.nodeValue!==n.__g)n.__o=undefined;
+      if(n.__o===undefined)n.__o=n.nodeValue;
+      if(/\S/.test(n.__o))last=n;
     }
-    if(!last||el.matches(".ress b,.docsr b"))continue;
-    const v=last.nodeValue,core=v.replace(/\s+$/,""),trail=v.slice(core.length),pt=core.split(/([ \u00a0])/),nb=(pt.length+1)/2;
-    if(nb<3)continue;
-    const gl=k=>pt.slice(2*(nb-k)).join("").length;
-    let k=2;if(nb>=4&&gl(2)<9)k=3;
-    while(k>=2&&gl(k)>22)k--;
-    if(k<2)continue;
-    const nv=pt.slice(0,2*(nb-k)).join("")+pt.slice(2*(nb-k)).join("").replace(/ /g,"\u00a0")+trail;
-    if(nv!==v)last.nodeValue=nv;
+    if(!last)continue;
+    const w2=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+    while(n=w2.nextNode()){const b=n.__o.replace(/ ([\u2013\u2014\u00b7]) /g,"\u00a0$1 ");if(n!==last&&b!==n.nodeValue){n.nodeValue=b;n.__g=b}}
+    const base=last.__o.replace(/ ([\u2013\u2014\u00b7]) /g,"\u00a0$1 ");
+    if(el.matches(".ress b,.docsr b")){if(base!==last.nodeValue){last.nodeValue=base;last.__g=base}continue}
+    const core=base.replace(/\s+$/,""),trail=base.slice(core.length),pt=core.split(/([ \u00a0])/),nb=(pt.length+1)/2;
+    let out=base;
+    if(nb>=3){
+      const box=getComputedStyle(el).display==="inline"?el.parentElement:el,wd=(box&&box.clientWidth)||0,fs=parseFloat(getComputedStyle(el).fontSize)||16;
+      const cpl=wd?wd/(fs*0.52):40,target=Math.max(9,Math.min(52,cpl*0.28)),cap=Math.max(16,cpl*0.55);
+      const gl=k=>pt.slice(2*(nb-k)).join("").length;
+      let k=2;while(k<nb&&k<8&&gl(k)<target&&gl(k+1)<=cap)k++;
+      while(k>2&&gl(k)>cap)k--;
+      if(gl(k)<=Math.max(cap,24))out=pt.slice(0,2*(nb-k)).join("")+pt.slice(2*(nb-k)).join("").replace(/ /g,"\u00a0")+trail;
+    }
+    if(out!==last.nodeValue){last.nodeValue=out}
+    last.__g=last.nodeValue;
   }
 }
-{let q=0;const plan=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;veuve(document.body)})};new MutationObserver(plan).observe(document.body,{childList:true,subtree:true});veuve(document.body)}
+{let q=0;const plan=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;veuve(document.body)})};new MutationObserver(plan).observe(document.body,{childList:true,subtree:true});veuve(document.body);let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>veuve(document.body),160)})}
 if(!EN){new MutationObserver(ms=>{for(const m of ms)for(const nd of m.addedNodes)if(nd.nodeType===1||nd.nodeType===3)typo(nd)}).observe(document.body,{childList:true,subtree:true});typo(document.body)}
 if(EN){document.querySelectorAll("[data-en]").forEach(el=>el.innerHTML=el.dataset.en);
   document.querySelectorAll("[data-en-aria]").forEach(el=>el.setAttribute("aria-label",el.dataset.enAria));
