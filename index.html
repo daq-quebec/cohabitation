@@ -96,7 +96,7 @@ a{color:var(--bluet)}
 .stitle small{display:block;font:500 clamp(14px,1.15vw,18px) Poppins,sans-serif;color:#777;text-transform:uppercase;letter-spacing:.02em}
 .stitle b{display:block;font:600 clamp(26px,2.6vw,40px)/1.1 Poppins,sans-serif;color:#0071C1;text-transform:uppercase}
 .stitle::after{content:"";display:block;width:60px;height:3px;background:#0071C1;margin-top:14px}
-.rail{display:flex;gap:6px;padding:16px var(--padx);background:var(--card);border-bottom:1px solid var(--line);overflow-x:auto}
+.rail{display:flex;align-items:flex-start;gap:6px;padding:16px var(--padx);background:var(--card);border-bottom:1px solid var(--line);overflow-x:auto}
 .dot{flex:1 0 38px;text-align:center;font-size:14px;color:var(--mute)}
 .dot b{display:grid;place-items:center;width:38px;height:38px;margin:0 auto 4px;border-radius:50%;border:2px solid var(--line);font-size:16px;background:var(--bg)}
 .dot.fait b{background:#fff;border-color:var(--blue);color:var(--blue)}
@@ -112,6 +112,7 @@ button.dot:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border
 @media(max-width:1023px){.wrap{grid-template-columns:minmax(0,1fr)}}
 .wrap.seul{grid-template-columns:minmax(0,1fr)}.wrap.seul aside{display:none}
 .wrap.seul p{max-width:none}
+@media(max-width:600px){body.enparcours .hero .def,body.enparcours .hero .docs{display:none}.lecture{border-radius:12px}}
 @media(min-width:1100px){.ress.docsr{grid-template-columns:repeat(12,minmax(0,1fr))}.ress.docsr>div{grid-column:span 3}.ress.docsr>div:nth-child(n+5){grid-column:span 4}.ress:not(.docsr){grid-template-columns:repeat(5,minmax(0,1fr))}.ress:not(.docsr) a{font-size:17px}}
 .card{background:var(--card);border:1px solid #e8ecf0;border-radius:24px;padding:clamp(20px,3vw,44px);box-shadow:0 10px 30px -22px rgba(0,40,80,.35)}
 .tag{display:inline-block;font-weight:600;font-size:14px;letter-spacing:.06em;color:#fff;background:#21804a;border-radius:30px;padding:5px 14px;margin-bottom:12px}
@@ -260,7 +261,7 @@ p,li,dd,.opt span,.opt em,label.ck span,.ex,.alerte,.trio p,.ladder span,.ex3 sp
 .btn:active,.opt:active{transform:translateY(0) scale(.99)}
 .demobar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:-6px 0 22px;padding:12px 16px;border-radius:12px;background:var(--blue);color:#fff}
 .demobar b{font-size:16px}.demobar span{font-size:14px;opacity:.92}
-.demobar .sp1{flex:1 1 220px}
+.demobar .sp1{flex:1 1 100%}
 .lecture{display:inline-flex;align-items:center;gap:6px;font-size:13px!important;font-weight:700;background:rgba(255,255,255,.18);border-radius:99px;padding:3px 10px;margin-top:6px;opacity:1!important}
 .card.demo-on{border:2px solid var(--blue);box-shadow:0 0 0 5px var(--blue2)}
 .demo-on .opt:disabled,.demo-on .sp>button:disabled,.demo-on .chips button:disabled{opacity:.4;cursor:not-allowed;transform:none!important;box-shadow:none!important;filter:grayscale(.4)}
@@ -653,6 +654,7 @@ function renderLog(){
 function render(){
   const n=num(S.page);
   document.querySelector(".wrap").classList.toggle("seul",S.page==="start"&&!S.log.length);
+  document.body.classList.toggle("enparcours",!(S.page==="start"&&!S.log.length));
   {const r=document.getElementById("rail"),pr=document.getElementById("prog").parentNode;r.style.display=pr.style.display=S.page==="start"?"none":""}
   const faites=new Set(S.log.slice(0,-1).map(l=>num(l.p)));const avant=new Set(S.redo.map(i=>num(ROUTE[i]||i)));
   document.getElementById("rail").innerHTML=ETAPES.slice(1).map((t,i)=>{const k=i+1;return k===n?`<div class="dot ici" aria-current="step"><b>${k}</b>${esc(t)}</div>`:faites.has(k)?`<button class="dot fait" data-etape="${k}" title="${esc(T("Revenir à l'étape ","Back to step ")+k+" · "+t)}"><b>${k}</b></button>`:avant.has(k)?`<button class="dot fait avant" data-avance="${k}" title="${esc(T("Revenir à l'étape ","Return to step ")+k+" · "+t+T(" (déjà faite)"," (already done)"))}"><b>${k}</b></button>`:`<div class="dot" aria-disabled="true"><b>${k}</b></div>`}).join("");
@@ -794,7 +796,7 @@ function typo(root){
   const w=document.createTreeWalker(root.nodeType===3?root.parentNode:root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest("script,style,textarea,input,select,code")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
   let n;while(n=w.nextNode()){let v=n.nodeValue,o=v;for(let k=0;k<3;k++)for(const [re,s] of TYPO)v=v.replace(re,s);if(v!==o)n.nodeValue=v}
 }
-const VEUVE="p,li,dd,small,h3,h4,.mute,.ex,.alerte,.opt span,.opt em,label span,.ex3 span,.ladder span,.ress b,.docsr b,.ress span,.herorow p";
+const VEUVE="p,li,dd,small,h3,h4,.mute,.ex,.alerte,.opt span,.opt em,label span,.ex3 span,.ex3 strong,.ladder span,.ress b,.docsr b,.ress span,.herorow p";
 function veuve(root){
   const r=root&&root.nodeType===1?root:document.body;
   const l=r.matches&&r.matches(VEUVE)?[r]:[];
@@ -809,8 +811,8 @@ function veuve(root){
     if(!last||el.matches(".ress b,.docsr b"))continue;
     const v=last.nodeValue,core=v.replace(/\s+$/,""),trail=v.slice(core.length),pt=core.split(/([ \u00a0])/),nb=(pt.length+1)/2;
     if(nb<3)continue;
-    const L=core.length,mx=L>=100?4:L>=40?3:2,gl=k=>pt.slice(2*(nb-k)).join("").length;
-    let k=2;while(k<mx&&k<nb&&gl(k)<14)k++;
+    const gl=k=>pt.slice(2*(nb-k)).join("").length;
+    let k=2;if(nb>=4&&gl(2)<9)k=3;
     while(k>=2&&gl(k)>22)k--;
     if(k<2)continue;
     const nv=pt.slice(0,2*(nb-k)).join("")+pt.slice(2*(nb-k)).join("").replace(/ /g,"\u00a0")+trail;
