@@ -82,7 +82,8 @@ a{color:var(--bluet)}
 .hero .doc a.cur{background:#0071C1;color:#fff;border-color:#0071C1}
 .hero .in{position:relative;z-index:1;padding:clamp(22px,2.6vw,40px) var(--padx) clamp(22px,2.4vw,36px)}
 .hero .sur{font:500 clamp(11px,.9vw,14px) Poppins,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.92;margin:0 0 8px}
-.hero h1{font:400 clamp(32px,4.1vw,64px)/1.06 "DM Serif Display",Georgia,serif;margin:0;text-wrap:balance;max-width:15em}
+.hero h1{font:400 clamp(30px,3.4vw,72px)/1.08 "DM Serif Display",Georgia,serif;margin:0;text-wrap:balance;max-width:none}
+@media(min-width:1100px){.hero h1{white-space:nowrap}}
 .hero .txt p,.hero .sur,.hero h1{text-shadow:0 1px 3px rgba(0,30,60,.45)}
 .hero p.def{margin:8px 0 0;font-size:clamp(13px,.95vw,15.5px);line-height:1.5;opacity:.9;max-width:70ch;font-style:italic}
 .hero p.chap{margin:10px 0 0;font-size:clamp(14px,1.05vw,17px);line-height:1.55;max-width:none;opacity:.96}
@@ -247,6 +248,7 @@ footer{background:#fff;border-top:1px solid #eceff2;padding:46px var(--padx) 38p
 .fbas a{color:#333}
 .print-only{display:none}
 p,li,dd,.opt span,.opt em,label.ck span,.ex,.alerte,.trio p,.ladder span,.ex3 span{text-wrap:pretty}
+.trio p,.ex3 span,.ress b,.docsr b,.ress div>span:not(.fren){text-wrap:balance}
 .prog{height:4px;background:var(--line)}.prog i{display:block;height:100%;background:var(--blue);transition:width .5s cubic-bezier(.2,.7,.2,1)}
 .dot b{transition:background-color .3s,border-color .3s,color .3s,transform .3s}.dot.ici b{transform:scale(1.18)}
 .opt,.sp>button,.ex3 button,.btn,.chips button{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background-color .18s ease}
@@ -788,6 +790,26 @@ function typo(root){
   const w=document.createTreeWalker(root.nodeType===3?root.parentNode:root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest("script,style,textarea,input,select,code")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
   let n;while(n=w.nextNode()){let v=n.nodeValue,o=v;for(let k=0;k<3;k++)for(const [re,s] of TYPO)v=v.replace(re,s);if(v!==o)n.nodeValue=v}
 }
+const VEUVE="p,li,dd,small,h3,h4,.mute,.ex,.alerte,.opt span,.opt em,label span,.ex3 span,.ladder span,.ress b,.docsr b";
+function veuve(root){
+  const r=root&&root.nodeType===1?root:document.body;
+  const l=r.matches&&r.matches(VEUVE)?[r]:[];
+  r.querySelectorAll&&l.push(...r.querySelectorAll(VEUVE));
+  for(const el of l){
+    if(el.querySelector("p,div,ul,ol,li,h1,h2,h3,button,img,svg"))continue;
+    const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let last=null,n;
+    while(n=w.nextNode())if(/\S/.test(n.nodeValue))last=n;
+    if(!last)continue;
+    let v=last.nodeValue;const m=v.match(/^([\s\S]*?)(\S+(?:[ \u00a0\u202f]\S+){1,2}[^\S]*)$/);
+    if(!m)continue;
+    const mots=m[2].trim().split(/[ \u00a0\u202f]+/);
+    let k=mots.length;while(k>2&&mots.slice(-k).join(" ").length>22)k--;
+    const fin=mots.slice(-k).join("\u00a0"),deb=mots.slice(0,-k).join(" ");
+    const nv=m[1]+(deb?deb+" ":"")+fin+m[2].match(/\s*$/)[0];
+    if(nv!==v)last.nodeValue=nv;
+  }
+}
+{let q=0;const plan=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;veuve(document.body)})};new MutationObserver(plan).observe(document.body,{childList:true,subtree:true});veuve(document.body)}
 if(!EN){new MutationObserver(ms=>{for(const m of ms)for(const nd of m.addedNodes)if(nd.nodeType===1||nd.nodeType===3)typo(nd)}).observe(document.body,{childList:true,subtree:true});typo(document.body)}
 if(EN){document.querySelectorAll("[data-en]").forEach(el=>el.innerHTML=el.dataset.en);
   document.querySelectorAll("[data-en-aria]").forEach(el=>el.setAttribute("aria-label",el.dataset.enAria));
