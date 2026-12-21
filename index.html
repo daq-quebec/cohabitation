@@ -304,6 +304,22 @@ ol.trace{margin:6px 0 0;padding-left:22px}ol.trace li{margin-bottom:8px}ol.trace
 .fid a.flogo{display:inline-block}
 @media print{#hautpage,.espchip{display:none!important}}
 .fbas{padding-right:80px!important}
+.avtxt{font-size:15px;line-height:1.55}
+.avbox{margin:22px 0 4px;padding:14px 18px;border-left:5px solid var(--bluet);border-radius:10px;background:var(--grisp);font-size:14.5px}
+.avbox p{margin:0 0 6px}.avbox b{display:block;margin-bottom:4px}
+.lienbtn{appearance:none;border:0;background:none;padding:0;font:inherit;color:var(--bluet);text-decoration:underline;cursor:pointer;text-align:left}
+dialog#avdlg{max-width:620px;width:calc(100% - 32px);border:0;border-radius:18px;padding:26px 28px;box-shadow:0 24px 60px -20px rgba(0,30,60,.6);color:var(--ink);background:var(--bg)}
+dialog#avdlg::backdrop{background:rgba(10,30,50,.55)}
+dialog#avdlg h2{margin:0 0 10px;font-size:22px}dialog#avdlg p{margin:0 0 12px}
+dialog#avdlg .row{margin-top:18px}
+.ress{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.ress div{padding:14px 16px;border-radius:14px;background:var(--grisp)}
+.ress b{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+.ress a{font-size:18px;font-weight:600;color:var(--bluet);text-decoration:none;white-space:nowrap}.ress a.lien{font-size:15px;white-space:normal;text-decoration:underline}
+.ress span{font-size:16px}
+.quiapp{margin:18px 0 0;padding:12px 16px;border-radius:12px;border:1px solid var(--line);font-size:15px}
+.quiapp b{display:block;margin-bottom:4px}.quiapp ul{margin:0;padding-left:18px}.quiapp a{color:var(--bluet);font-weight:600;white-space:nowrap}
+@media print{dialog#avdlg{display:none}.quiapp,.avbox{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -334,7 +350,7 @@ ol.trace{margin:6px 0 0;padding-left:22px}ol.trace li{margin-bottom:8px}ol.trace
 </div>
 <footer>
   <div class="fcol fid"><a class="flogo" href="https://daq.quebec" target="_blank" rel="noopener" aria-label="Site du DAQ (nouvel onglet)" data-en-aria="DAQ website (new tab)"><img src="logo-daq.png" alt="Logo du DAQ" data-en-alt="Logo of the DAQ"></a><p>Droit animalier Québec</p><div class="soc"><a href="https://www.facebook.com/DAQea" aria-label="Facebook · DAQ – Êtres animaux de la faune" data-en-aria="Facebook · DAQ – Wildlife animal beings"><svg viewBox="0 0 24 24"><path d="M14 8V6.5c0-.8.2-1.3 1.4-1.3H17V2.2C16.7 2.1 15.7 2 14.6 2 12.2 2 10.6 3.4 10.6 6.1V8H8v3.4h2.6V22H14V11.4h2.6L17 8z"/></svg></a><a href="https://www.linkedin.com/company/droit-animalier-quebec/" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg></a><a href="https://www.tiktok.com/@droit_animalier_quebec" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.1-2.8V9.1a6.4 6.4 0 1 0 5.5 6.3V8.6a7.9 7.9 0 0 0 4.6 1.5V6.7a4.6 4.6 0 0 1-4.6-4.7z"/></svg></a><a href="https://www.instagram.com/daq_quebec" aria-label="Instagram"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" style="fill:currentColor;stroke:none"/></svg></a><a href="mailto:info@daq.quebec" aria-label="Courriel" data-en-aria="Email"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7zm16 2.9-8 5-8-5V17h16z"/></svg></a></div></div>
-  <div class="fcol"><h4 data-en="The tool">L'outil</h4><button data-home data-en="Tool home">Accueil de l'outil</button><button data-home data-ancre="exemples" data-en="Three examples">Trois exemples</button><button data-home data-ancre="apropos" data-en="About the tool">À propos de l'outil</button><a href="https://github.com/daq-quebec/cohabitation" data-en="Code and notes (GitHub)">Code et notice (GitHub)</a></div>
+  <div class="fcol"><h4 data-en="The tool">L'outil</h4><button data-home data-en="Tool home">Accueil de l'outil</button><button data-home data-ancre="exemples" data-en="Three examples">Trois exemples</button><button data-home data-ancre="ressources" data-en="Resources and contacts">Ressources et contacts</button><button data-home data-ancre="apropos" data-en="About the tool">À propos de l'outil</button><button data-avert data-en="Disclaimer and terms of use">Avertissement et conditions d'utilisation</button><a href="https://github.com/daq-quebec/cohabitation" data-en="Code and notes (GitHub)">Code et notice (GitHub)</a></div>
   <div class="fcol"><h4 data-en="The DAQ">Le DAQ</h4><a href="https://daq.quebec/a-propos/" data-en="About">À propos</a><a href="https://daq.quebec/etres-animaux/" data-en="Animal rescue">Secours animal</a><a href="https://daq.quebec/category/capsules/" data-en="Capsules">Capsules</a><a href="https://daq.quebec/infolettres-daq/" data-en="Newsletters">Infolettres</a></div>
   <div class="fcol"><h4 data-en="Get involved">Engagement</h4><a href="https://daq.quebec/faire-un-don/" data-en="Donate">Faire un don</a><a href="https://daq.quebec/devenir-membre/" data-en="Become a member">Devenez membre</a><a href="https://daq.quebec/stages/" data-en="Internships">Stages</a><a href="https://daq.quebec/nous-joindre/" data-en="Contact us">Nous joindre</a></div>
 </footer>
@@ -419,6 +435,7 @@ function grille(){
 }
 const photoDe=n=>(ESPECES.find(e=>e.nom===n)||{}).photo||"";
 
+const pageAvert=()=>`<div class="card anim"><div class="tag" style="background:var(--bluet)">${T("AVERTISSEMENT","DISCLAIMER")}</div><h2>${T("Avertissement – Conditions d'utilisation","Disclaimer – Terms of use")}</h2><div class="avtxt">${AV_LONG.map(p=>`<p>${esc(p)}</p>`).join("")}</div><div class="row"><button class="btn sec" data-fermeravert>${T("Retour","Back")}</button>${!okAvert&&apresAvert?`<button class="btn" data-okavert>${T("J'ai compris, continuer","I understand, continue")}</button>`:""}</div></div>`;
 const PAGES={
   start:()=>`<div class="card anim">
     <div class="stitle"><small>${T("Avant de commencer","Before you start")}</small><b>${T("Le parcours","The path")}</b></div>
@@ -437,12 +454,15 @@ const PAGES={
     <div class="stitle" id="exemples"><small>${T("À titre indicatif","For illustration")}</small><b>${T("Exemples","Examples")}</b></div>
     <p class="mute">${T("Deux cas réels et documentés, et un cas type fréquent en milieu urbain. Suivez-les étape par étape, jusqu'au bilan.","Two real, documented cases and one typical case that is common in cities. Follow them step by step, all the way to the report.")}</p>
     <div class="ex3">${Object.entries(DEMOS).map(([k,d])=>`<button data-demo="${k}"><img src="${esc(photoDe(d.esp))}" alt=""><span>${chem(d.chemin)}<strong>${esc(d.sous)}</strong><small class="exm">${esc(d.titre)}</small></span></button>`).join("")}</div>
+    <div class="stitle" id="ressources"><small>${T("Qui contacter ?","Who to contact?")}</small><b>${T("Ressources et contacts utiles","Useful resources and contacts")}</b></div>
+    <p class="mute">${T("Pour consulter directement les autorités compétentes.","To contact the competent authorities directly.")}</p>
+    ${ressHTML()}
     <div class="stitle" id="apropos"><small>${T("Qui est derrière cet outil ?","Who is behind this tool?")}</small><b>${T("À propos de l'outil","About the tool")}</b></div>
     <div class="apropos">
       ${EN?`<p>This tool was designed by <strong>the DAQ</strong>.</p>`:`<p>Cet outil est conçu par <strong>le DAQ</strong>.</p>`}
       ${EN?`<p>The approach is partly based on the checklist in the <a href="https://daq.quebec/wp-content/uploads/2024/08/2024-08-28_Guide-des-cerfs_VDb.pdf" target="_blank" rel="noopener"><em>Guide d'intervention auprès des cerfs de Virginie</em></a> (guide on white-tailed deer, in French) published by the DAQ in 2024, adapted to all animal beings in urban areas. The species sheets and the examples cite their sources, which are mostly in French.</p>`:`<p>La démarche s'inspire en partie de l'aide-mémoire du <a href="https://daq.quebec/wp-content/uploads/2024/08/2024-08-28_Guide-des-cerfs_VDb.pdf" target="_blank" rel="noopener"><em>Guide d'intervention auprès des cerfs de Virginie</em></a> publié par le DAQ en 2024, adapté à l'ensemble des êtres animaux en milieu urbain. Les fiches espèces et les exemples citent leurs sources.</p>`}
-      <p class="mute">${T("Version du 3 décembre 2026 · Pour toute question, y compris des médias :","Version of December 3, 2026 · For any questions, including from the media:")} <a href="mailto:info@daq.quebec">info@daq.quebec</a></p>
-    </div></div>`,
+      <p class="mute">${T("Version du 21 décembre 2026 · Pour toute question, y compris des médias :","Version of December 21, 2026 · For any questions, including from the media:")} <a href="mailto:info@daq.quebec">info@daq.quebec</a></p>
+    </div>${avBox()}</div>`,
   e1:()=>`<div class="card anim">${tag(1)}<h2>${T("Bien connaître l'espèce","Get to know the species")}</h2>${note("e1")}
     <p>${T("De quelle espèce s'agit-il ? Cliquez sur sa photo : sa fiche s'ouvre juste en dessous. Cliquez à nouveau pour la refermer.","Which species is it? Click its photo: its sheet opens just below. Click again to close it.")}</p>
     ${grille()}<div id="nav1">${nav(S.esp?"e2":null)}</div></div>`,
@@ -452,7 +472,7 @@ const PAGES={
       ${opt("e2","nuisance","b",s.nuisance.titre,s.nuisance.texte,s.nuisance.ex,2)}
       ${opt("e2","imprevisible","o",s.imprevisible.titre,s.imprevisible.texte,s.imprevisible.ex,3)}
       ${opt("e2","connu","p",s.connu.titre,s.connu.texte,s.connu.ex,4)}
-    </div>${nav(null)}</div>`},
+    </div>${quiApp()}${nav(null)}</div>`},
   pres:()=>`<div class="card anim">${tag(2,T("Simple présence","Simple presence"))}<h2>${T("Aucune action requise","No action required")}</h2>
     <div class="alerte v">${T("L'être animal vit à proximité sans causer de problème. Sa présence est normale : il fait partie de la vie en ville.","The animal being lives nearby without causing any problem. Its presence is normal: it is part of city life.")}</div>
     <p>${T("Pour éviter qu'un problème apparaisse : ne pas le nourrir, garder poubelles et composteurs fermés, et informer le voisinage.","To prevent a problem from arising: do not feed it, keep garbage bins and composters closed, and inform the neighbours.")}</p>
@@ -536,10 +556,22 @@ const PAGES={
       <div class="row" style="margin-top:8px"><button class="btn" data-print>${T("Imprimer ou enregistrer en PDF","Print or save as PDF")}</button><button class="btn" data-mail>${T("Envoyer le bilan au DAQ (à des fins de recherche)","Send the report to the DAQ (for research purposes)")}</button><button class="btn sec" id="copier">${T("Copier le bilan","Copy the report")}</button></div>
       <p class="mute" id="copie" style="margin:10px 0 0">${T("Adresse du DAQ :","DAQ email address:")} ${esc(DAQ.courriel)}</p></div>
     </div>
+    <h3>${T("Ressources et contacts utiles","Useful resources and contacts")}</h3>${ressHTML()}
+    <div class="avbox"><b>${T("Avertissement","Disclaimer")}</b><p>${esc(AV_COURT)}</p><button class="lienbtn noprint" data-avert>${esc(AV_LIEN)}</button></div>
     <div class="print-only pfoot">${T("Bilan produit avec l'outil en ligne « Cohabiter avec des êtres animaux en milieu urbain » du DAQ, Droit animalier Québec","Report produced with the DAQ online tool “Living alongside animal beings in urban areas”, Droit animalier Québec")} · ${esc(DAQ.site.replace("https://",""))} · ${esc(DAQ.courriel)}</div>
     <div class="row"><button class="btn sec" data-go="e2">${T("Si le problème revient : ÉTAPE 2","If the problem comes back: STEP 2")}</button><button class="btn sec" data-reset>${T("Nouveau parcours","New path")}</button></div></div>`}
 };
 
+const AV_COURT=T("Cet outil est fourni à titre informatif et ne remplace pas l'avis d'un spécialiste de la faune ou d'une autorité compétente. Avant toute intervention, assurez-vous de sa légalité et de sa sécurité ainsi que du respect du bien-être des êtres animaux concernés.","This tool is provided for information purposes and does not replace the advice of a wildlife specialist or a competent authority. Before any intervention, make sure it is lawful and safe and that it respects the well-being of the animal beings concerned.");
+const AV_LIEN=T("Consulter l'avertissement complet et les conditions d'utilisation","Read the full disclaimer and terms of use");
+const AV_LONG=EN?["This decision-support tool is provided for information and educational purposes, to encourage harmonious and responsible coexistence with wildlife animal beings in urban areas. The presence of a wildlife animal being in an urban area does not necessarily justify an intervention. Preventive, non-invasive and non-lethal measures must be favoured.","The information and intervention measures proposed are general in nature and cannot replace an assessment by a qualified specialist or a competent authority. Before undertaking any intervention, it is recommended to consult, depending on the circumstances, a wildlife specialist, a veterinarian, the ministry responsible for wildlife in Quebec or your municipality.","Any intervention must be carried out in compliance with the applicable laws and regulations, public safety, and the protection, well-being and biological needs of the animal beings concerned."]:["Cet outil d'aide à la décision est fourni à des fins informatives et éducatives afin de favoriser une cohabitation harmonieuse et responsable avec les êtres animaux de la faune en milieu urbain. La présence d'un être animal de la faune en milieu urbain ne justifie pas nécessairement une intervention. Les mesures préventives, non invasives et non létales doivent être privilégiées.","Les renseignements et les mesures d'intervention proposés sont de nature générale et ne sauraient se substituer à une évaluation effectuée par un spécialiste qualifié ou une autorité compétente. Avant d'entreprendre toute intervention, il est recommandé de consulter, selon les circonstances, un spécialiste de la faune, un médecin vétérinaire, le ministère responsable de la faune au Québec ou sa municipalité.","Toute intervention doit être effectuée dans le respect des lois et règlements applicables, de la sécurité du public ainsi que de la protection, du bien-être et des impératifs biologiques des êtres animaux concernés."];
+const RESS=EN?[["Ministry responsible for wildlife – general information","1 877 346-6763","+18773466763"],["SOS Braconnage – Urgence faune sauvage (wildlife emergency)","1 800 463-2191","+18004632191"],["Municipality","311, where this service is offered",""],["Info-Santé (health information)","811","811"],["Immediate danger to human safety","911","911"]]:[["Ministère responsable de la faune – renseignements généraux","1 877 346-6763","+18773466763"],["SOS Braconnage – Urgence faune sauvage","1 800 463-2191","+18004632191"],["Municipalité","311, lorsque ce service est offert",""],["Info-Santé","811","811"],["Danger immédiat pour la sécurité humaine","911","911"]];
+const RESS_LIEN={t:T("Bonnes pratiques à adopter en présence d'animaux sauvages","Bonnes pratiques à adopter en présence d'animaux sauvages (good practices, in French)"),u:"https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/biodiversite/faune/cohabiter-animaux-sauvages/bonnes-pratiques"};
+const telA=(n,h)=>h?`<a href="tel:${h}">${esc(n)}</a>`:`<span>${esc(n)}</span>`;
+const ressHTML=()=>`<div class="ress">${RESS.map(r=>`<div><b>${esc(r[0])}</b>${telA(r[1],r[2])}</div>`).join("")}<div><b>${T("Gouvernement du Québec","Government of Quebec")}</b><a class="lien" href="${RESS_LIEN.u}" target="_blank" rel="noopener">${esc(RESS_LIEN.t)}</a></div></div>`;
+const quiApp=()=>`<div class="quiapp"><b>${T("Qui contacter ?","Who to contact?")}</b><ul>${[RESS[1],RESS[3],RESS[4]].map(r=>`<li>${esc(r[0])}${T(" : ",": ")}${telA(r[1],r[2])}</li>`).join("")}</ul></div>`;
+const avBox=()=>`<div class="avbox"><b>${T("Avertissement","Disclaimer")}</b><p>${esc(AV_COURT)}</p><button class="lienbtn" data-avert>${esc(AV_LIEN)}</button></div>`;
+let okAvert=false,apresAvert=null,VUE=null;
 const SEP=EN?"; ":" ; ";
 function bilanItems(){
   const pick=(k,l)=>S[k].map(i=>l[i]);
@@ -599,8 +631,9 @@ function render(){
   {const r=document.getElementById("rail"),pr=document.getElementById("prog").parentNode;r.style.display=pr.style.display=S.page==="start"?"none":""}
   const faites=new Set(S.log.slice(0,-1).map(l=>num(l.p)));const avant=new Set(S.redo.map(i=>num(ROUTE[i]||i)));
   document.getElementById("rail").innerHTML=ETAPES.slice(1).map((t,i)=>{const k=i+1;return k===n?`<div class="dot ici" aria-current="step"><b>${k}</b>${esc(t)}</div>`:faites.has(k)?`<button class="dot fait" data-etape="${k}" title="${esc(T("Revenir à l'étape ","Back to step ")+k+" · "+t)}"><b>${k}</b></button>`:avant.has(k)?`<button class="dot fait avant" data-avance="${k}" title="${esc(T("Revenir à l'étape ","Return to step ")+k+" · "+t+T(" (déjà faite)"," (already done)"))}"><b>${k}</b></button>`:`<div class="dot" aria-disabled="true"><b>${k}</b></div>`}).join("");
-  document.getElementById("main").innerHTML=PAGES[S.page]().replace('<div class="card anim">','<div class="card anim">'+demobar()+(D()&&S.page==="e9"?`<div class="rappel noprint">${T("Exemple : bilan","Example: report")} · <b>${esc(D().sous)}</b></div>`:""));
+  document.getElementById("main").innerHTML=VUE==="avert"?pageAvert():PAGES[S.page]().replace('<div class="card anim">','<div class="card anim">'+demobar()+(D()&&S.page==="e9"?`<div class="rappel noprint">${T("Exemple : bilan","Example: report")} · <b>${esc(D().sous)}</b></div>`:""));
   document.getElementById("prog").style.width=(n/9*100)+"%";
+  if(VUE){ext();return}
   if(S.page==="e1"&&S.esp) placerFiche(D()&&vis("e1")===0&&S.hist.length<=1);
   if(D()&&S.page!=="start") verrouiller();
   ext();
@@ -663,6 +696,12 @@ function choisirEspece(nom){
 }
 addEventListener("scroll",()=>{const h=document.getElementById("hautpage");if(h)h.classList.toggle("vu",scrollY>500)},{passive:true});
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(S.page==="e1"&&S.esp)placerFiche(false)},150)});
+function ouvrirAvert(){let d=document.getElementById("avdlg");
+  if(!d){d=document.createElement("dialog");d.id="avdlg";d.setAttribute("aria-labelledby","avtitre");document.body.appendChild(d);d.addEventListener("cancel",()=>{apresAvert=null})}
+  d.innerHTML=`<h2 id="avtitre">${T("Avertissement","Disclaimer")}</h2><p>${esc(AV_COURT)}</p><p><button class="lienbtn" data-avert>${esc(AV_LIEN)}</button></p><div class="row"><button class="btn sec" data-annuleravert>${T("Annuler","Cancel")}</button><button class="btn" data-okavert>${T("J'ai compris, continuer","I understand, continue")}</button></div>`;
+  try{d.showModal()}catch(_){d.setAttribute("open","")}
+  const b=d.querySelector("[data-okavert]");if(b)b.focus();
+}
 function ext(){document.querySelectorAll('a[href^="http"]').forEach(a=>{if(!a.target){a.target="_blank";a.rel="noopener"}})}
 function verrouiller(){
   const m=document.getElementById("main");const c=m.querySelector(".card");if(c)c.classList.add("demo-on");
@@ -676,8 +715,13 @@ function haut(){const r=document.getElementById("rail");const y=r?r.getBoundingC
 
 document.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t)return;
-  if(t.dataset.home!==undefined){S=neuf();render();const an=t.dataset.ancre&&document.getElementById(t.dataset.ancre);
+  if(t.dataset.home!==undefined){S=neuf();VUE=null;render();const an=t.dataset.ancre&&document.getElementById(t.dataset.ancre);
     if(an)an.scrollIntoView({behavior:doux()?"smooth":"auto",block:"start"});else window.scrollTo({top:0,behavior:doux()?"smooth":"auto"});return}
+  if(t.dataset.avert!==undefined){const d=document.getElementById("avdlg");if(d&&d.open)d.close();VUE="avert";render();window.scrollTo({top:0,behavior:"auto"});return}
+  if(t.dataset.fermeravert!==undefined){VUE=null;render();window.scrollTo({top:0,behavior:"auto"});return}
+  if(t.dataset.okavert!==undefined){okAvert=true;const d=document.getElementById("avdlg");if(d&&d.open)d.close();VUE=null;const f=apresAvert;apresAvert=null;if(f)f();else render();return}
+  if(t.dataset.annuleravert!==undefined){document.getElementById("avdlg").close();apresAvert=null;return}
+  if(!okAvert&&(t.dataset.go==="e1"&&S.page==="start"||t.dataset.propre!==undefined)){const pr=t.dataset.propre!==undefined;apresAvert=()=>{if(pr)S=neuf();go("e1")};ouvrirAvert();return}
   if(t.dataset.etape){retourEtape(+t.dataset.etape);return}
   if(t.dataset.avance){avanceEtape(+t.dataset.avance);return}
   if(t.id==="hautpage"){window.scrollTo({top:0,behavior:doux()?"smooth":"auto"});return}
