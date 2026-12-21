@@ -82,8 +82,7 @@ a{color:var(--bluet)}
 .hero .doc a.cur{background:#0071C1;color:#fff;border-color:#0071C1}
 .hero .in{position:relative;z-index:1;padding:clamp(22px,2.6vw,40px) var(--padx) clamp(22px,2.4vw,36px)}
 .hero .sur{font:500 clamp(11px,.9vw,14px) Poppins,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.92;margin:0 0 8px}
-.hero h1{font:400 clamp(26px,2.75vw,44px)/1.08 "DM Serif Display",Georgia,serif;margin:0;text-wrap:balance}
-@media(min-width:1000px){.hero h1{white-space:nowrap}}
+.hero h1{font:400 clamp(32px,4.1vw,64px)/1.06 "DM Serif Display",Georgia,serif;margin:0;text-wrap:balance;max-width:15em}
 .hero .txt p,.hero .sur,.hero h1{text-shadow:0 1px 3px rgba(0,30,60,.45)}
 .hero p.def{margin:8px 0 0;font-size:clamp(13px,.95vw,15.5px);line-height:1.5;opacity:.9;max-width:70ch;font-style:italic}
 .hero p.chap{margin:10px 0 0;font-size:clamp(14px,1.05vw,17px);line-height:1.55;max-width:none;opacity:.96}
@@ -106,6 +105,7 @@ button.dot:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border
 @media(max-width:600px){.rail{gap:2px}.dot{font-size:0;flex:1 0 30px}.dot b{font-size:14px;width:30px;height:30px}}
 .wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;padding:28px var(--padx) 44px}
 @media(max-width:1023px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.wrap.seul{grid-template-columns:minmax(0,1fr)}.wrap.seul aside{display:none}
 .card{background:var(--card);border:1px solid #e8ecf0;border-radius:24px;padding:clamp(20px,3vw,44px);box-shadow:0 10px 30px -22px rgba(0,40,80,.35)}
 .tag{display:inline-block;font-weight:600;font-size:14px;letter-spacing:.06em;color:#fff;background:#21804a;border-radius:30px;padding:5px 14px;margin-bottom:12px}
 h2{margin:0 0 12px;font:600 clamp(26px,2.5vw,36px)/1.15 Poppins,sans-serif;color:#1d1d1d;text-wrap:balance}
@@ -644,6 +644,7 @@ function renderLog(){
 }
 function render(){
   const n=num(S.page);
+  document.querySelector(".wrap").classList.toggle("seul",S.page==="start"&&!S.log.length);
   {const r=document.getElementById("rail"),pr=document.getElementById("prog").parentNode;r.style.display=pr.style.display=S.page==="start"?"none":""}
   const faites=new Set(S.log.slice(0,-1).map(l=>num(l.p)));const avant=new Set(S.redo.map(i=>num(ROUTE[i]||i)));
   document.getElementById("rail").innerHTML=ETAPES.slice(1).map((t,i)=>{const k=i+1;return k===n?`<div class="dot ici" aria-current="step"><b>${k}</b>${esc(t)}</div>`:faites.has(k)?`<button class="dot fait" data-etape="${k}" title="${esc(T("Revenir à l'étape ","Back to step ")+k+" · "+t)}"><b>${k}</b></button>`:avant.has(k)?`<button class="dot fait avant" data-avance="${k}" title="${esc(T("Revenir à l'étape ","Return to step ")+k+" · "+t+T(" (déjà faite)"," (already done)"))}"><b>${k}</b></button>`:`<div class="dot" aria-disabled="true"><b>${k}</b></div>`}).join("");
