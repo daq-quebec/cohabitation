@@ -323,7 +323,7 @@ ol.trace{margin:6px 0 0;padding-left:22px}ol.trace li{margin-bottom:8px}ol.trace
 .lienbtn{appearance:none;border:0;background:none;padding:0;font:inherit;color:var(--bluet);text-decoration:underline;cursor:pointer;text-align:left}
 dialog#avdlg{max-width:620px;width:calc(100% - 32px);border:0;border-radius:18px;padding:26px 28px;box-shadow:0 24px 60px -20px rgba(0,30,60,.6);color:var(--ink);background:var(--bg)}
 dialog#avdlg::backdrop{background:rgba(10,30,50,.55)}
-dialog#avdlg h2{margin:0 0 10px;font-size:22px}dialog#avdlg p{margin:0 0 12px}
+dialog#avdlg h2{margin:0 0 12px;font-size:20px;line-height:1.25;text-wrap:balance}dialog#avdlg p{margin:0 0 12px}
 dialog#avdlg .row{margin-top:18px}
 .ress{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
 .ress div{padding:14px 16px;border-radius:14px;background:var(--grisp)}
@@ -730,7 +730,7 @@ addEventListener("scroll",()=>{const h=document.getElementById("hautpage");if(h)
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(S.page==="e1"&&S.esp)placerFiche(false)},150)});
 function ouvrirAvert(){let d=document.getElementById("avdlg");
   if(!d){d=document.createElement("dialog");d.id="avdlg";d.setAttribute("aria-labelledby","avtitre");document.body.appendChild(d);d.addEventListener("cancel",()=>{apresAvert=null})}
-  d.innerHTML=`<h2 id="avtitre">${T("Avertissement","Disclaimer")}</h2><p>${esc(AV_COURT)}</p><p><button class="lienbtn" data-avert>${esc(AV_LIEN)}</button></p><div class="row"><button class="btn sec" data-annuleravert>${T("Annuler","Cancel")}</button><button class="btn" data-okavert>${T("J'ai compris, continuer","I understand, continue")}</button></div>`;
+  d.innerHTML=`<h2 id="avtitre">${T("AVERTISSEMENT – CONDITIONS D'UTILISATION","DISCLAIMER – TERMS OF USE")}</h2><p>${esc(AV_LONG[1])}</p><p><button class="lienbtn" data-avert>${esc(AV_LIEN)}</button></p><div class="row"><button class="btn sec" data-annuleravert>${T("Annuler","Cancel")}</button><button class="btn" data-okavert>${T("J'ai compris, continuer","I understand, continue")}</button></div>`;
   try{d.showModal()}catch(_){d.setAttribute("open","")}
   const b=d.querySelector("[data-okavert]");if(b)b.focus();
 }
