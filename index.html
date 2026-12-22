@@ -113,7 +113,7 @@ button.dot:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border
 .wrap.seul{grid-template-columns:minmax(0,1fr)}.wrap.seul aside{display:none}
 .wrap.seul p{max-width:none}
 @media(max-width:600px){body.enparcours .hero .def,body.enparcours .hero .docs{display:none}.lecture{border-radius:12px}}
-@media(min-width:1100px){.ress.docsr{grid-template-columns:repeat(12,minmax(0,1fr))}.ress.docsr>div{grid-column:span 3}.ress.docsr>div:nth-child(n+5){grid-column:span 4}.ress:not(.docsr){grid-template-columns:repeat(5,minmax(0,1fr))}.ress:not(.docsr) a{font-size:17px}}
+@media(min-width:1100px){.ress.docsr{grid-template-columns:repeat(12,minmax(0,1fr))}.ress.docsr>div{grid-column:span 3}.ress.docsr>div:nth-child(n+5){grid-column:span 4}}@media(min-width:1300px){.ress:not(.docsr){grid-template-columns:repeat(5,minmax(0,1fr))}}@media(min-width:1100px) and (max-width:1299px){.ress:not(.docsr){grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:1100px){.ress:not(.docsr) a{font-size:17px}}
 .card{background:var(--card);border:1px solid #e8ecf0;border-radius:24px;padding:clamp(20px,3vw,44px);box-shadow:0 10px 30px -22px rgba(0,40,80,.35)}
 .tag{display:inline-block;font-weight:600;font-size:14px;letter-spacing:.06em;color:#fff;background:#21804a;border-radius:30px;padding:5px 14px;margin-bottom:12px}
 h2{margin:0 0 12px;font:600 clamp(26px,2.5vw,36px)/1.15 Poppins,sans-serif;color:#1d1d1d;text-wrap:balance}
@@ -224,6 +224,8 @@ h4.bt{margin:18px 0 4px;font-size:16px;color:var(--bluet)}
 .cmp thead th{background:var(--grisp)}
 .cmp tbody th{background:var(--grisp);font-weight:600;width:22%}
 .cmp td:last-child{background:var(--vertbg)}
+@media(max-width:640px){.cmpw{overflow:visible}.cmp{min-width:0;display:block}.cmp thead{display:none}.cmp tbody,.cmp tr{display:block}.cmp tr{margin:0 0 12px;border:1px solid var(--line);border-radius:12px;overflow:hidden}.cmp tbody th{display:block;width:auto;border:0}.cmp td{display:block;border:0;border-top:1px solid var(--line)}.cmp td::before{content:attr(data-l);display:block;font-weight:600;font-size:13px;color:var(--mute);margin-bottom:3px}}
+h3,h4{text-wrap:balance}
 .ladder .v{background:var(--vertbg)}.ladder .v b{color:var(--vert)}
 .ladder .o{background:var(--orangebg)}.ladder .o b{color:var(--orange)}
 .ladder .r{background:var(--rougebg)}.ladder .r b{color:var(--rouge)}
@@ -254,6 +256,7 @@ footer{background:#fff;border-top:1px solid #eceff2;padding:46px var(--padx) 38p
 .print-only{display:none}
 p,li,dd,.opt span,.opt em,label.ck span,.ex,.alerte,.trio p,.ladder span,.ex3 span{text-wrap:wrap}
 .ress b,.docsr b{text-wrap:balance}
+.fcol button,.fbas span,.btn,.demobar .lecture,.demobar .sp1 span{text-wrap:balance}@media(max-width:400px){.btn{padding:13px 18px}}
 .prog{height:4px;background:var(--line)}.prog i{display:block;height:100%;background:var(--blue);transition:width .5s cubic-bezier(.2,.7,.2,1)}
 .dot b{transition:background-color .3s,border-color .3s,color .3s,transform .3s}.dot.ici b{transform:scale(1.18)}
 .opt,.sp>button,.ex3 button,.btn,.chips button{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background-color .18s ease}
@@ -304,6 +307,7 @@ ol.trace{margin:6px 0 0;padding-left:22px}ol.trace li{margin-bottom:8px}ol.trace
 .taglig{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin-bottom:12px}.taglig .tag{margin-bottom:0}
 .espchip{display:inline-flex;align-items:center;gap:8px;padding:4px 14px 4px 4px;border:1px solid var(--line);border-radius:99px;font-size:15px;background:var(--bg)}
 .espchip img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.espchip span{text-wrap:balance}
 .opt .onum{display:inline-grid;place-items:center;width:28px;height:28px;margin-right:10px;border-radius:50%;background:var(--bluet);color:#fff;font-size:15px;font-style:normal;font-weight:700;vertical-align:2px}
 .choixnote{margin:0;font-size:15px;color:var(--mute);align-self:center}
 .rappel{position:sticky;top:6px;z-index:20;margin:0 0 16px;padding:8px 14px;border-radius:10px;background:var(--blue);color:#fff;font-size:15px;box-shadow:0 8px 20px -10px rgba(0,40,80,.55)}
@@ -413,7 +417,7 @@ function delaiBloc(key,label){
   <span class="lab" style="font-weight:400">${T("Ou préciser un autre délai","Or specify another time frame")}</span>${txt(key,DELAIS.includes(val)?"":val,T("Ex. jusqu'au départ des petits","E.g. until the young have left"))}`;
 }
 const infoMes=k=>{const i=MESURES_INFO[k];return `<details class="mesinfo"><summary>${T("MESURE","MEASURE")} ${k}${T(" : avantages et points à considérer",": advantages and points to consider")}</summary><p><em>${T("Avantages :","Advantages:")}</em> ${esc(i.av)}</p><p><em>${T("À considérer :","To consider:")}</em> ${esc(i.cons)}</p></details>`};
-const compareHTML=c=>`<h3>${esc(c.titre)}</h3><div class="cmpw"><table class="cmp"><thead><tr><th></th><th>${T("Application par la Ville","Application by the City")}</th><th>${T("Application conforme au modèle","Application in line with the model")}</th></tr></thead><tbody>${c.lignes.map(l=>`<tr><th>${esc(l[0])}</th><td>${esc(l[1])}</td><td>${esc(l[2])}</td></tr>`).join("")}</tbody></table></div>`;
+const compareHTML=c=>{const L1=T("Application par la Ville","Application by the City"),L2=T("Application conforme au modèle","Application in line with the model");return `<h3>${esc(c.titre)}</h3><div class="cmpw"><table class="cmp"><thead><tr><th></th><th>${L1}</th><th>${L2}</th></tr></thead><tbody>${c.lignes.map(l=>`<tr><th>${esc(l[0])}</th><td data-l="${esc(L1)}">${esc(l[1])}</td><td data-l="${esc(L2)}">${esc(l[2])}</td></tr>`).join("")}</tbody></table></div>`};
 function mesureBloc(m,cls,titre,generales){
   const f=fiche();const propres=f?f[m]:[];
   const autres=generales.filter(t=>!propres.includes(t));
@@ -475,9 +479,9 @@ const PAGES={
     ${ressHTML()}
     <div class="stitle" id="apropos"><small>${T("Qui est derrière cet outil ?","Who is behind this tool?")}</small><b>${T("À propos de l'outil","About the tool")}</b></div>
     <div class="apropos">
-      ${EN?`<p>This tool was designed by <strong>the DAQ</strong>.</p>`:`<p>Cet outil est conçu par <strong>le DAQ</strong>.</p>`}
+      ${EN?`<p>This tool was designed by <strong>the&nbsp;DAQ</strong>.</p>`:`<p>Cet outil est conçu par <strong>le&nbsp;DAQ</strong>.</p>`}
       ${EN?`<p>The approach is partly based on the checklist in the <a href="https://daq.quebec/wp-content/uploads/2024/08/2024-08-28_Guide-des-cerfs_VDb.pdf" target="_blank" rel="noopener"><em>Guide d'intervention auprès des cerfs de Virginie</em></a> (guide on white-tailed deer, in French) published by the DAQ in 2024, adapted to all animal beings in urban areas. The species sheets and the examples cite their sources, which are mostly in French.</p>`:`<p>La démarche s'inspire en partie de l'aide-mémoire du <a href="https://daq.quebec/wp-content/uploads/2024/08/2024-08-28_Guide-des-cerfs_VDb.pdf" target="_blank" rel="noopener"><em>Guide d'intervention auprès des cerfs de Virginie</em></a> publié par le DAQ en 2024, adapté à l'ensemble des êtres animaux en milieu urbain. Les fiches espèces et les exemples citent leurs sources.</p>`}
-      <p class="mute">${T("Version du 21 décembre 2026 · Pour toute question, y compris des médias :","Version of December 21, 2026 · For any questions, including from the media:")} <a href="mailto:info@daq.quebec">info@daq.quebec</a></p>
+      <p class="mute">${T("Version du 22 décembre 2026 · Pour toute question, y compris des médias :","Version of December 22, 2026 · For any questions, including from the media:")} <a href="mailto:info@daq.quebec">info@daq.quebec</a></p>
     </div>${avBox()}</div>`,
   e1:()=>`<div class="card anim">${tag(1)}<h2>${T("Bien connaître l'espèce","Get to know the species")}</h2>${note("e1")}
     <p>${T("De quelle espèce s'agit-il ? Cliquez sur sa photo : sa fiche s'ouvre juste en dessous. Cliquez à nouveau pour la refermer.","Which species is it? Click its photo: its sheet opens just below. Click again to close it.")}</p>
@@ -797,7 +801,7 @@ function typo(root){
   const w=document.createTreeWalker(root.nodeType===3?root.parentNode:root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest("script,style,textarea,input,select,code")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
   let n;while(n=w.nextNode()){let v=n.nodeValue,o=v;for(let k=0;k<3;k++)for(const [re,s] of TYPO)v=v.replace(re,s);if(v!==o)n.nodeValue=v}
 }
-const VEUVE="p,li,dd,small,h3,h4,.mute,.ex,.alerte,.opt span,.opt em,label span,.ex3 span,.ex3 strong,.ladder span,.ress b,.docsr b,.ress span,.herorow p";
+const VEUVE=".stitle small,.stitle b,p,li,dd,small,h3,h4,.mute,.ex,.alerte,.opt span,.opt em,label span,.ex3 span,.ex3 strong,.ladder span,.ress b,.docsr b,.ress span,.herorow p";
 function veuve(root){
   const r=root&&root.nodeType===1?root:document.body;
   const l=r.matches&&r.matches(VEUVE)?[r]:[];
@@ -807,12 +811,12 @@ function veuve(root){
     const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let last=null,n;
     while(n=w.nextNode()){
       if(n.__g!==undefined&&n.nodeValue!==n.__g)n.__o=undefined;
-      if(n.__o===undefined)n.__o=n.nodeValue;
+      if(n.__o===undefined){n.__o=n.nodeValue;n.__g=n.nodeValue}
       if(/\S/.test(n.__o))last=n;
     }
     if(!last)continue;
     const w2=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
-    while(n=w2.nextNode()){const b=n.__o.replace(/ ([\u2013\u2014\u00b7]) /g,"\u00a0$1 ");if(n!==last&&b!==n.nodeValue){n.nodeValue=b;n.__g=b}}
+    while(n=w2.nextNode()){const b=n.__o.replace(/ ([\u2013\u2014\u00b7]) /g,"\u00a0$1 ");if(n!==last){if(b!==n.nodeValue)n.nodeValue=b;n.__g=n.nodeValue}}
     const base=last.__o.replace(/ ([\u2013\u2014\u00b7]) /g,"\u00a0$1 ");
     if(el.matches(".ress b,.docsr b")){if(base!==last.nodeValue){last.nodeValue=base;last.__g=base}continue}
     const core=base.replace(/\s+$/,""),trail=base.slice(core.length),pt=core.split(/([ \u00a0])/),nb=(pt.length+1)/2;
@@ -829,7 +833,7 @@ function veuve(root){
     last.__g=last.nodeValue;
   }
 }
-{let q=0;const plan=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;veuve(document.body)})};new MutationObserver(plan).observe(document.body,{childList:true,subtree:true});veuve(document.body);let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>veuve(document.body),160)})}
+{let q=0;const plan=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;veuve(document.body)})};new MutationObserver(plan).observe(document.body,{childList:true,subtree:true});if(!EN)typo(document.body);veuve(document.body);let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>veuve(document.body),160)})}
 if(!EN){new MutationObserver(ms=>{for(const m of ms)for(const nd of m.addedNodes)if(nd.nodeType===1||nd.nodeType===3)typo(nd)}).observe(document.body,{childList:true,subtree:true});typo(document.body)}
 if(EN){document.querySelectorAll("[data-en]").forEach(el=>el.innerHTML=el.dataset.en);
   document.querySelectorAll("[data-en-aria]").forEach(el=>el.setAttribute("aria-label",el.dataset.enAria));
