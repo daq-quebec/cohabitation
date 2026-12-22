@@ -320,6 +320,7 @@ ol.trace{margin:6px 0 0;padding-left:22px}ol.trace li{margin-bottom:8px}ol.trace
 .avtxt{font-size:15px;line-height:1.55}
 .avbox{margin:22px 0 4px;padding:14px 18px;border-left:5px solid var(--bluet);border-radius:10px;background:var(--grisp);font-size:14.5px}
 .avbox p{margin:0 0 6px}.avbox b{display:block;margin-bottom:4px}
+.affiche{display:flex;align-items:center;gap:16px;margin:4px 0 18px;padding:12px 18px 12px 12px;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:inherit;text-decoration:none;max-width:640px}.affiche:hover{border-color:var(--blue);box-shadow:0 4px 14px -6px rgba(0,60,120,.35)}.affiche img{width:64px;height:auto;border-radius:6px;box-shadow:0 2px 8px rgba(0,30,60,.25);flex:none}.affiche b{display:block;font-size:16px;color:var(--ink)}.affiche small{display:block;font-size:14px;color:var(--mute);margin-top:2px}.affiche .go{color:var(--bluet);text-decoration:underline;font-size:14px;margin-top:4px;display:inline-block}@media print{.affiche{display:none}}
 .lienbtn{appearance:none;border:0;background:none;padding:0;font:inherit;color:var(--bluet);text-decoration:underline;cursor:pointer;text-align:left}
 dialog#avdlg{max-width:620px;width:calc(100% - 32px);border:0;border-radius:18px;padding:26px 28px;box-shadow:0 24px 60px -20px rgba(0,30,60,.6);color:var(--ink);background:var(--bg)}
 dialog#avdlg::backdrop{background:rgba(10,30,50,.55)}
@@ -485,6 +486,7 @@ const PAGES={
     </div>${avBox()}</div>`,
   e1:()=>`<div class="card anim">${tag(1)}<h2>${T("Bien connaître l'espèce","Get to know the species")}</h2>${note("e1")}
     <p>${T("De quelle espèce s'agit-il ? Cliquez sur sa photo : sa fiche s'ouvre juste en dessous. Cliquez à nouveau pour la refermer.","Which species is it? Click its photo: its sheet opens just below. Click again to close it.")}</p>
+    <a class="affiche noprint" href="docs/affiche-22-profils.pdf" target="_blank" rel="noopener"><img src="docs/affiche-22-profils-vignette.jpg" alt="" width="64" height="99" loading="lazy"><span><b>${T("Affiche : 22 espèces, 22 profils","Poster: 22 species, 22 profiles")}</b><small>${T("Les risques varient d'un être animal à l'autre : un aperçu des 22 espèces en une page.","Risks vary from one animal being to another: an overview of the 22 species on one page.")}</small><span class="go">${T("Ouvrir l'affiche (PDF)","Open the poster (PDF, in French)")}</span></span></a>
     ${grille()}<div id="nav1">${nav(S.esp?"e2":null)}</div></div>`,
   e2:()=>{const s=SITUATIONS;return `<div class="card anim">${tag(2)}<h2>${T("Constat et étude de la situation","Assess the situation")}</h2>${note("e2")}
     <div class="choices deux">
